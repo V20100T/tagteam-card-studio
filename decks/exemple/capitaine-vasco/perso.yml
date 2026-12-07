@@ -1,0 +1,20 @@
+# Carte perso — TagTeam Card Generator
+nom: Capitaine Vasco
+theme: ocean
+logo: couronne
+puissance: 2
+objet: {icone: tourbillon, valeur: 2, couleur: "#2f74c0"}
+complexite: 3
+type1: Tension
+type2: Polyvalence
+pistes:
+  - pv: 13
+    fin: ko
+    speciales:
+      - {pv: 9, type: icone, icone: bouclier, remplace: true, couleur: "#ffffff"}
+pouvoir:
+  modele: grille
+  cases: 20
+  colonnes: 5
+  icone: goutte
+  bonus: {5: "+1", 14: "+1"}

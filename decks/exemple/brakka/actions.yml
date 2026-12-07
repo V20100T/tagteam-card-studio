@@ -1,0 +1,44 @@
+# Cartes action — TagTeam Card Generator (voir SPECS.md, phase 2)
+cartes:
+  - titre: "Cri de guerre"
+    principale: true
+    exemplaires: 1
+    type: "puissance"
+    actions: ["{attaque} : {xp+1}"]
+    texte: |
+      • **Attaquez** {attaque}.
+      • Si l'Attaque n'est pas bloquée : gagnez 1 **Cube de Puissance** {xp}.
+  - titre: "Coup de hache"
+    exemplaires: 3
+    hauteurImage: 480
+    type: "attaque"
+    actions: ["{attaque}"]
+    texte: |
+      **Attaquez** {attaque}.
+  - titre: "Peau de pierre"
+    exemplaires: 2
+    type: "defense"
+    actions: ["{defense}", "{ok} : {pv+x}"]
+    texte: |
+      • **Bloquez** {defense} les **Attaques** de vos **Adversaires**.
+      • **Blocage réussi** {ok} : récupérez autant de **Points de vie** {pv} que la **Puissance** {xp} des Attaques bloquées.
+  - titre: "Sang partagé"
+    exemplaires: 1
+    type: "soin"
+    actions: ["{pv+2}   {pv+2} → {partenaire}"]
+    texte: |
+      Vous et votre **Partenaire** {partenaire} récupérez chacun **2 Points de vie** {pv}.
+  - titre: "Fureur de l'ours"
+    exemplaires: 2
+    type: "special"
+    actions: ["{rage} : {attaque} | {ours} : {xp+1}", "ENSUITE {retourner}"]
+    texte: |
+      • Si **Brakka** est en **Rage** {rage} : **Attaquez** {attaque}.
+      • Si **l'Ours** {ours} est visible : gagnez 1 **Cube de Puissance** {xp}.
+      • **ENSUITE**, retournez le jeton {retourner}.
+  - titre: "Dernier souffle de la meute"
+    exemplaires: 1
+    type: "special"
+    actions: []
+    texte: |
+      Si votre équipe doit **perdre ce Tour-ci**, quelle qu'en soit la raison, vous **gagnez le Combat**.

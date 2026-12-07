@@ -1,0 +1,101 @@
+/* Carte de Sélection (630 × 880), dos des cartes, planche de jetons, bandeau DUO des cartes action. */
+
+/* ---------- Carte de Sélection ---------- */
+.ts-card {
+  position: relative; overflow: hidden; border-radius: 30px; background: var(--fond);
+  font-family: var(--ui), 'Arial Narrow', sans-serif; box-sizing: border-box; user-select: none;
+  border: 16px solid var(--fond);
+}
+.ts-card.tt-square { border-radius: 0; }
+.ts-card * { box-sizing: border-box; }
+.ts-art { position: absolute; inset: -16px; overflow: hidden; }
+.ts-art .tt-bg-img { position: absolute; max-width: none; transform-origin: center; }
+.ts-art .tt-bg-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 38px; color: rgba(255,255,255,.4); }
+.ts-logo {
+  position: absolute; left: 18px; top: 18px; width: 92px; height: 92px; color: var(--nom);
+  filter: drop-shadow(0 3px 0 var(--contour)) drop-shadow(0 0 2px var(--contour));
+}
+.ts-logo .tt-ico { width: 100%; height: 100%; object-fit: contain; }
+.ts-top-right { position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.ts-top-right .tt-power-hex { width: 92px; height: 92px; }
+.ts-pv { position: relative; width: 92px; height: 92px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.35)); }
+.ts-pv svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ts-pv span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; color: #fff; }
+.ts-cartouche {
+  position: absolute; left: -16px; right: -16px; bottom: 96px; height: 122px; background: var(--cartouche);
+  display: flex; align-items: center; justify-content: center; padding: 10px 30px;
+  box-shadow: 0 -5px 10px rgba(0,0,0,.25);
+}
+.ts-cartouche::before, .ts-cartouche::after { content: ''; position: absolute; left: 0; right: 0; height: 4px; background: var(--filet); }
+.ts-cartouche::before { top: 8px; } .ts-cartouche::after { bottom: 8px; }
+.ts-name { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ts-name span {
+  display: block; white-space: nowrap; font-family: var(--police), serif; font-size: 80px; line-height: 1;
+  color: var(--nom); -webkit-text-stroke: 7px var(--contour); paint-order: stroke fill; text-shadow: 0 4px 0 var(--contour); padding: 4px 6px;
+}
+.ts-footer {
+  position: absolute; left: -16px; right: -16px; bottom: -16px; height: 112px; background: var(--footer); color: var(--footer-tx);
+  display: grid; grid-template-columns: 1.05fr 1fr 1fr; align-items: center; padding: 0 22px 16px;
+}
+.ts-col { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1; padding: 0 6px; height: 70%; }
+.ts-col + .ts-col { border-left: 2px solid color-mix(in srgb, var(--footer-tx) 45%, transparent); }
+.ts-col small { font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+.ts-card .tt-dots i { width: 20px; height: 20px; }
+.ts-t1 { font-size: 25px; font-weight: 700; } .ts-t2 { font-size: 25px; font-weight: 500; }
+
+/* ---------- Dos des cartes ---------- */
+.tb-card {
+  position: relative; overflow: hidden; border-radius: 30px; user-select: none; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 45%, var(--cartouche), var(--fond) 75%);
+  font-family: var(--ui), sans-serif;
+}
+.tb-card.tt-square { border-radius: 0; }
+.tb-art { position: absolute; inset: 0; overflow: hidden; }
+.tb-art .tt-bg-img { position: absolute; max-width: none; }
+.tb-motif { position: absolute; inset: 0; opacity: .13; color: var(--nom); }
+.tb-motif i { position: absolute; width: 80px; height: 80px; display: block; }
+.tb-motif .tt-ico { width: 100%; height: 100%; object-fit: contain; }
+.tb-frame { position: absolute; inset: 22px; border: 6px solid var(--filet); border-radius: 20px; box-shadow: inset 0 0 0 10px rgba(0,0,0,.18); }
+.tb-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 0 60px; }
+.tb-medal {
+  width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--fond); border: 10px solid var(--filet);
+  display: flex; align-items: center; justify-content: center; color: var(--nom); padding: 13%;
+  box-shadow: 0 8px 18px rgba(0,0,0,.45), inset 0 0 0 8px rgba(255,255,255,.08);
+}
+.tb-medal .tt-ico { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 0 var(--contour)); }
+.tb-name { width: 100%; display: flex; justify-content: center; overflow: hidden; }
+.tb-name span {
+  display: block; white-space: nowrap; font-family: var(--police), serif; font-size: 86px; line-height: 1.05;
+  color: var(--nom); -webkit-text-stroke: 7px var(--contour); paint-order: stroke fill; text-shadow: 0 5px 0 var(--contour); padding: 4px 8px;
+}
+.tb-kind { font-size: 30px; font-weight: 700; letter-spacing: 8px; text-transform: uppercase; color: var(--filet); }
+.tb-perso .tb-kind { font-size: 40px; }
+
+/* ---------- Planche de jetons ---------- */
+.tk-sheet { position: relative; background: #fff; padding: var(--pad); font-family: var(--ui), sans-serif; color: #333; box-sizing: border-box; }
+.tk-head { height: 50px; margin-bottom: 20px; font-size: 30px; font-weight: 700; }
+.tk-row { display: flex; align-items: center; gap: var(--gap); margin-bottom: var(--gap); }
+.tk-row:last-child { margin-bottom: 0; }
+.tk-token {
+  width: var(--d); height: var(--d); border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--jeton) 65%, #fff), var(--jeton));
+  border: 8px solid var(--jeton-bord, #fff); box-shadow: inset 0 0 0 4px rgba(0,0,0,.15), 0 0 0 2px #999;
+  display: flex; align-items: center; justify-content: center;
+}
+.tk-none { width: var(--d); height: var(--d); flex: none; }
+.tk-objet { color: #fff; border-color: #fff; }
+.tk-objet .tt-ico { width: 62%; height: 62%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+.tk-ico { width: 62%; height: 62%; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+.tk-label { display: flex; flex-direction: column; gap: 6px; font-size: 28px; }
+.tk-label small { font-size: 20px; color: #888; }
+
+/* ---------- Bonus DUO (carte action) : discret, sous le texte principal ---------- */
+.ta-duo {
+  flex: none; display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: -4px; padding-top: 8px; border-top: 2px dotted #c9c2b6;
+  font-size: 21px; font-weight: 700; color: #7a7266; --icon: 36px;
+}
+.ta-duo .ta-duo-tag { letter-spacing: 1px; text-transform: uppercase; color: #8a6d1a; }
+.ta-duo .gi-big { filter: none; }
+.ta-duo .al-row, .ta-duo .al-col { gap: 6px; }
+.ta-duo .gi-arrow { margin: 0 -4px; }

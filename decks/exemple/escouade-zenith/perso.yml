@@ -1,0 +1,16 @@
+# Carte perso — TagTeam Card Generator
+nom: Escouade Zénith
+theme: tonnerre
+logo: eclair
+logoCadre: true
+puissance: 0
+ornement: ✦
+complexite: 4
+type1: Soutien
+type2: Persistance
+pistes:
+  - {pv: 5, fin: "+1", portrait: etoile, speciales: [{pv: 3, type: xp}]}
+  - {pv: 4, fin: "+1", portrait: poing, speciales: []}
+  - {pv: 5, fin: "+1", portrait: bouclier, speciales: [{pv: 4, type: xp}]}
+  - {pv: 4, fin: "+1", portrait: flamme, speciales: []}
+  - {pv: 5, fin: "+1", portrait: oeil, speciales: [{pv: 2, type: stop}]}

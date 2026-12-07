@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TagTeam Card Generator — Aide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/action-card.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <style>
+    :root { --bg: #16161c; --panel: #1f1f27; --line: #33333f; --tx: #e2e2ea; --mut: #9a9aab; --acc: #7c6cf0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    header { position: sticky; top: 0; z-index: 5; background: #111117; border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 17px; margin: 0; } header h1 span { color: var(--acc); font-weight: 400; }
+    header nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+    header .apps { margin-left: auto; display: flex; gap: 8px; }
+    a { color: #a99cff; } header nav a { color: var(--mut); text-decoration: none; } header nav a:hover { color: #fff; }
+    .btn { background: #2c2c38; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: #fff; text-decoration: none; font-size: 13px; }
+    .btn.primary { background: var(--acc); border-color: var(--acc); }
+    main { max-width: 1060px; margin: 0 auto; padding: 10px 24px 80px; }
+    section { padding: 26px 0 10px; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 22px; margin: 0 0 12px; color: #fff; }
+    h3 { font-size: 16px; margin: 20px 0 8px; color: #fff; }
+    p, li { color: var(--tx); } .mut { color: var(--mut); }
+    code { background: #2a2a35; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    pre { background: #111117; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow: auto; font-size: 13px; line-height: 1.5; }
+    kbd { background: #2a2a35; border: 1px solid #444; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+    .steps { counter-reset: s; list-style: none; padding: 0; }
+    .steps > li { counter-increment: s; position: relative; padding: 6px 0 6px 42px; }
+    .steps > li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .two { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+    .demo { position: relative; flex: none; }
+    .demo > div { transform-origin: top left; position: absolute; top: 0; left: 0; }
+    .demo .tt-card, .demo .ta-card { box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+    th { color: var(--mut); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    #game-icons .gi { display: inline-flex; width: 34px; height: 34px; vertical-align: middle; }
+    #game-icons .gi > svg { width: 100%; height: 100%; }
+    .grid-ic { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .grid-ic div { background: var(--panel); border-radius: 8px; padding: 10px 4px 6px; text-align: center; font-size: 12px; color: var(--mut); }
+    .grid-ic svg { width: 36px; height: 36px; color: #e8e8ef; display: block; margin: 0 auto 4px; }
+    .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .th { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+    .th .band { padding: 8px 10px; font-size: 30px; line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; paint-order: stroke fill; -webkit-text-stroke: 4px var(--c); }
+    .th .meta { background: var(--panel); padding: 6px 10px; font-size: 12px; color: var(--mut); display: flex; justify-content: space-between; gap: 6px; }
+    .th .sw { display: flex; gap: 2px; } .th .sw i { width: 12px; height: 12px; border-radius: 3px; display: block; }
+    .line-demo { background: #f5f2ec; border-radius: 10px; padding: 10px; --icon: 54px; color: #333; }
+    .line-demo .al-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .line-demo .al-col { display: flex; align-items: center; gap: 8px; }
+    .line-demo .gi-big { width: var(--icon); height: var(--icon); }
+    .ex td:first-child { width: 46%; }
+    .callout { background: #241f3a; border: 1px solid #4a3f8a; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+    .callout.warn { background: #3a2a1a; border-color: #8a5a2a; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>TagTeam <span>Card Generator — Aide</span></h1>
+  <nav>
+    <a href="#projet">Le projet</a><a href="#jeu">Le jeu</a><a href="#conception">Écrire des cartes</a><a href="#demarrer">Démarrer</a><a href="#extras">Sélection, dos, jetons</a><a href="#mesdecks">Mes decks</a><a href="#perso">Carte perso</a>
+    <a href="#actions">Cartes action</a><a href="#icones">Icônes</a><a href="#themes">Thèmes</a>
+    <a href="#ia">Avec l'IA</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="apps"><a class="btn primary" href="deck.html">Decks</a><a class="btn" href="index.html">Éditeur perso</a><a class="btn" href="actions.html">Cartes action</a></div>
+</header>
+
+<main>
+<section id="projet">
+  <h2>Le projet</h2>
+  <p>Un atelier pour créer <b>ses propres personnages</b> de jeu de cartes en duo et leurs <b>cartes action</b>, prêts à imprimer.
+    Tout tourne dans le navigateur : pas d'installation, pas de compte. Les fichiers restent sur ton disque.</p>
+  <ul>
+    <li><b>Carte perso</b> (80 × 154 mm) : illustration, puissance, piste de points de vie, jauge de pouvoir, nom et style.</li>
+    <li><b>Cartes action</b> (63 × 88 mm, format Pokémon) : environ 10 par perso, dont 1 principale. Elles reprennent automatiquement les couleurs, la police et le logo du perso.</li>
+    <li>Chaque perso est un <b>dossier</b> avec des fichiers <b>YAML</b> lisibles, que tu peux modifier à la main ou faire écrire par une IA.</li>
+    <li>Le résultat final : des <b>PNG</b> en 300 ou 600 dpi, à glisser dans des pochettes de cartes.</li>
+  </ul>
+  <p class="mut">Les illustrations se font à part, avec une IA d'image ou une image du web, puis s'importent dans l'éditeur.</p>
+</section>
+
+<section id="extras">
+    <h2>Carte de Sélection, dos, jetons</h2>
+    <ul>
+      <li><b>Carte de Sélection</b> (format carte action) : faite automatiquement depuis la carte perso (illustration calée en haut, nom, Puissance, PV, complexité, types). Cadrage à part possible : <code>selection: {dx: 0, dy: -40, zoom: 1.1}</code> dans le perso.yml.</li>
+      <li><b>Dos des cartes</b> : un pour les cartes perso, un pour les cartes action, par deck. Sans image, un dos est généré (thème et icône du deck). Avec une image : <code>dos: {perso: dos-perso.png, action: dos-action.png}</code> dans deck.yml (fichiers rangés dans le dossier du deck, ou URL). Options : <code>icone</code>, <code>theme</code>.</li>
+      <li><b>Jetons</b> : planche à imprimer (25 mm), recto et verso côte à côte, à coller dos à dos :
+<pre>jetons:
+  - {nom: Pièce, faces: [face, pile], nombre: 1}</pre>
+      Une seule face = jeton simple. Les faces sont des icônes (intégrées, du perso ou du deck). L'<b>objet</b> de la carte perso (<code>objet: {icone: lotus, valeur: 2}</code>) ajoute aussi ses jetons : autant que sa valeur, à la couleur de l'objet.</li>
+      <li>« Exporter tout le deck » produit aussi <code>dos-perso.png</code>, <code>dos-action.png</code>, et pour chaque perso <code>selection.png</code> et <code>jetons.png</code>.</li>
+    </ul>
+  </section>
+
+  <section id="mesdecks">
+    <h2>En ligne : Mes decks</h2>
+    <p>L'outil marche aussi sans rien installer, directement dans le navigateur.</p>
+    <ul>
+      <li>Les decks fournis sont en <b>lecture seule</b> : <b>📋 Copier dans Mes decks</b> pour les modifier, ou <b>＋ Deck</b> pour partir de zéro.</li>
+      <li><b>Mes decks</b> (★) sont gardés <b>dans ce navigateur</b>. Vider les données du site les efface : <b>💾 Sauvegarder en ZIP</b> de temps en temps. <b>📥 Importer</b> relit un ZIP (pour changer de PC ou partager un deck).</li>
+      <li><b>⧉ Copier</b> un perso (avec ses cartes action et ses images) pour en faire une variante, ou le même perso avec un autre thème. ⧉ Copier dans l'éditeur d'actions copie une carte.</li>
+      <li>En ligne, l'export PNG est téléchargé en ZIP. Une image du web peut manquer à l'export si son site l'interdit : importe-la en fichier, ou utilise l'outil en local (<code>python3 serve.py</code>).</li>
+    </ul>
+  </section>
+
+  <section id="jeu">
+  <h2>Le jeu Tag Team</h2>
+  <div class="callout">🎉 <b>Bravo et merci au Scorpion Masqué</b> pour <b>Tag Team</b>, un jeu génial qui a donné envie de créer cet atelier !
+    Tout est sur le <a href="https://www.scorpionmasque.com/fr/tag-team" target="_blank" rel="noopener">site officiel</a> (livret de règles, guide des combattants, vidéos).
+    Achetez le jeu : cet outil sert seulement à jouer avec vos propres persos, en usage personnel.</div>
+  <p class="mut">Résumé à notre façon, pour écrire des cartes cohérentes. La référence reste le livret officiel.</p>
+  <h3>Mise en place</h3>
+  <ul>
+    <li>Chaque joueur forme une <b>équipe de 2 persos</b> (draft ou choix libre). Chaque perso a une carte perso (PV, Puissance de départ, jauges) et <b>10 cartes action</b>, dont 1 <b>carte de départ ★</b>.</li>
+    <li>Le <b>Fight deck</b> de chaque joueur commence avec ses <b>2 cartes ★</b>, dans l'ordre qu'il choisit.</li>
+    <li>Les <b>18 autres cartes</b> des deux persos sont <b>mélangées ensemble</b> : c'est la pioche de construction (Build deck).</li>
+    <li>Chaque perso reçoit autant de <b>Cubes de Puissance</b> que sa Puissance de départ.</li>
+  </ul>
+  <h3>Un round</h3>
+  <ol class="steps">
+    <li><b>Combat</b> : les deux joueurs retournent <b>en même temps</b> la carte du dessus de leur Fight deck et font ses actions (obligatoires). Puis la carte suivante, jusqu'à la fin du deck. Personne ne joue de carte « en main » : tout se décide à la construction.</li>
+    <li><b>Construction</b> : chacun pioche <b>3 cartes</b>, en garde <b>1</b> et la glisse <b>où il veut</b> dans son Fight deck (dessus, dessous, entre deux cartes), <b>sans changer l'ordre</b> des autres. Les 2 autres repartent sous la pioche. Le deck grandit d'une carte par round.</li>
+  </ol>
+  <h3>Pendant un tour</h3>
+  <ul>
+    <li>Le perso dont la carte est retournée est le <b>perso actif</b>, l'autre est son <b>Partenaire</b> pour ce tour. Par défaut, on vise le perso actif adverse.</li>
+    <li><b>Attaque</b> {attaque} : la cible perd autant de PV que la <b>Puissance</b> de l'attaquant <b>au début du tour</b>. Les Cubes gagnés pendant le tour comptent à partir du tour suivant.</li>
+    <li><b>Blocage</b> {defense} : annule <b>toutes</b> les Attaques adverses de ce tour. Les <b>dégâts directs</b> {deg} passent quand même.</li>
+    <li><b>Réussi</b> {ok} : une Attaque non bloquée, ou un Blocage qui a arrêté au moins une Attaque. Les deux cartes du tour se résolvent en même temps.</li>
+    <li><b>Annulation</b> {rate} : la carte adverse de ce tour est ignorée.</li>
+    <li><b>Soin</b> {pv+2} et <b>Puissance</b> {xp+2} : effets immédiats ; si on gagne et perd des PV dans le même tour, on applique la différence.</li>
+    <li>Les cases spéciales de la piste de PV se déclenchent quand le marqueur les atteint ; une case <b>stop</b> arrête le marqueur.</li>
+  </ul>
+  <h3>Fin de partie</h3>
+  <p>Dès qu'un perso est <b>KO</b> à la fin d'un tour, son joueur a <b>perdu</b>. Deux KO en même temps : égalité. Égalité aussi si on ne peut plus piocher 3 cartes.</p>
+</section>
+
+<section id="conception">
+  <h2>Écrire des cartes qui collent au jeu</h2>
+  <table>
+    <tr><th>✅ À faire</th><th>⛔ À éviter</th></tr>
+    <tr><td>Des effets <b>immédiats</b>, pendant le tour de la carte</td><td>« passe son prochain tour », « au tour suivant »</td></tr>
+    <tr><td><code>{attaque} {xp+2}</code> : Attaquez, <b>puis</b> gagnez 2 Cubes</td><td>« Attaquez avec +3 Cubes » : ces Cubes ne comptent pas pour cette Attaque</td></tr>
+    <tr><td><code>{attaque} {deg+3}</code> : Attaquez <b>et</b> 3 dégâts directs (pour les grosses cartes)</td><td>Des gains de Cubes de +4 ou +5 : la Puissance s'accumule tout le match</td></tr>
+    <tr><td><code>{adversaire} {rate}</code> : la carte adverse de <b>ce tour</b> est annulée</td><td>Bloquer ou étourdir pendant plusieurs tours</td></tr>
+    <tr><td>Un effet qui dure passe par une <b>jauge</b>, un <b>jeton</b> ou une <b>forme</b></td><td>« depuis votre dernier tour », « jusqu'à votre prochain tour »</td></tr>
+  </table>
+  <h3>Partenaire et bonus de duo</h3>
+  <p>Quelques cartes peuvent servir le Partenaire (Cubes ou PV → {partenaire}), sans en faire une règle.
+  Pour les <b>couples célèbres</b> seulement (Gohan et Piccolo, Batman et Robin, Naruto et Sasuke…), 1 ou 2 cartes ont une
+  petite ligne <b>Duo</b> sous le texte : le bonus s'ajoute seulement si le Partenaire est ce perso. Le reste de la carte ne change pas.</p>
+<pre>duo: {avec: Piccolo, persos: [piccolo], texte: "{xp+1} → {partenaire}"}</pre>
+  <p><code>avec</code> = nom affiché ; <code>persos</code> = id des persos concernés ; <code>texte</code> = une ligne d'icônes (même grammaire que <code>actions</code>).</p>
+</section>
+
+<section id="demarrer">
+  <h2>Démarrer</h2>
+  <ol class="steps">
+    <li>Dans un terminal, depuis le dossier du projet : <code>./serve.sh</code></li>
+    <li>Ouvrir <a href="http://localhost:8642">http://localhost:8642</a> dans <b>Chromium</b> (ou Chrome / Edge).</li>
+    <li>Ouvrir <a href="deck.html">la visionneuse des decks</a> pour voir tous les persos, ou aller directement dans l'éditeur.</li>
+    <li>Dans l'éditeur, cliquer <b>📁 Dossier decks</b> et choisir le dossier <code>decks/</code> du projet. Il est mémorisé ensuite. Après un redémarrage du navigateur, un clic sur <b>🔓 Reconnecter</b> suffit.</li>
+    <li>Choisir le <b>deck</b> puis un perso dans les listes, ou <b>＋ Nouveau</b>.</li>
+  </ol>
+  <h3>Le cycle de travail</h3>
+  <ol class="steps">
+    <li><b>Carte perso</b> : thème, nom, PV, pouvoir, icônes, illustration. Puis <b>💾 Enregistrer</b>.</li>
+    <li><b>🃏 Cartes action →</b> : créer les cartes du perso. Puis <b>💾 Enregistrer actions.yml</b>.</li>
+    <li>Valider les cartes à l'écran.</li>
+    <li><b>🖼 Exporter</b> : les PNG arrivent dans <code>decks/&lt;deck&gt;/&lt;perso&gt;/export/</code>.</li>
+    <li>Impression, plus tard, à partir de ces PNG.</li>
+  </ol>
+  <h3>Organisation des fichiers</h3>
+<pre>decks/
+├─ exemple/                 un deck = un univers
+│  ├─ deck.yml              nom, description, thème proposé aux nouveaux persos
+│  └─ brakka/               un perso
+│     ├─ perso.yml          la carte perso (thème, PV, pouvoir, icônes…)
+│     ├─ actions.yml        les cartes action
+│     ├─ fond.png           illustration de la carte perso
+│     ├─ icone-xxx.png      icônes importées
+│     ├─ actions/           illustrations des cartes action
+│     └─ export/            PNG finaux (carte-perso.png, action-01-….png)
+├─ dbz/   naruto/   one-piece/   jujutsu-kaisen/   shangri-la-frontier/</pre>
+  <h3>La visionneuse des decks</h3>
+  <p>Chaque perso y porte un badge de <b>cohérence</b> : ✅ complet, 🛠 choses à faire (illustrations manquantes, pas de carte principale…) ou ⛔ erreurs (icône inconnue, fichier introuvable…). Le détail s'affiche en survolant le badge ou en ouvrant le perso. Chaque carte a un bouton <b>🔎 Pinterest</b> qui lance une recherche d'images (deck + perso + carte). Sur l'image choisie : clic droit, « Copier l'adresse de l'image » (version <code>originals/</code>), puis 🌐 dans l'éditeur.</p>
+  <p>Un deck peut déclarer ses <b>icônes communes</b> dans <code>deck.yml</code> (par exemple <code>ki</code> ou <code>senzu</code> pour DBZ) : tous ses persos peuvent les utiliser.</p>
+  <p><a href="deck.html">deck.html</a> montre un onglet par deck avec toutes les cartes perso. Un clic sur un perso affiche ses cartes action.
+    Les boutons ✏️ ouvrent l'éditeur au bon endroit, et ↻ relit les fichiers après un enregistrement.</p>
+  <p><b>Export en masse</b> : <b>🖼 Exporter tout le deck</b> (en haut du deck), <b>🖼 Export</b> sous chaque perso, ou <b>🖼 Exporter tout le perso</b> dans sa page.
+    Les PNG sont écrits dans le dossier <code>export/</code> de chaque perso, et <b>les fichiers existants sont écrasés</b>. <b>⬇️ ZIP</b> télécharge ensuite tous les PNG exportés du deck (un dossier par perso) ou du perso.
+    Les réglages 300/600 dpi, coins arrondis et « 1 fichier par exemplaire » sont les mêmes que dans les éditeurs.</p>
+</section>
+
+<section id="perso">
+  <h2>La carte perso</h2>
+  <div class="two">
+    <div class="demo" id="demo-perso"></div>
+    <div>
+      <h3>Anatomie</h3>
+      <ul>
+        <li><b>En haut à gauche</b> : le logo du perso, nu ou dans un cadre.</li>
+        <li><b>En haut à droite</b> : l'hexagone violet de <b>puissance</b> (XP de départ), et éventuellement le jeton rond d'un <b>objet</b>.</li>
+        <li><b>À droite</b> : la <b>piste de vie</b>. Les losanges verts vont du max (case claire) jusqu'à <b>KO</b>. Jusqu'à 25 PV.
+          Cases spéciales possibles : <b>+1</b> (badge violet), <b>stop</b> (main), icône du perso, flèche de retour, plusieurs KO.</li>
+        <li><b>À gauche</b> (optionnel) : la <b>jauge de pouvoir</b>, en chaîne, roue ou grille, avec des badges bonus.</li>
+        <li><b>Plusieurs pistes</b> avec portraits, pour un perso qui en contient plusieurs (un commando, un clan…).</li>
+        <li><b>Le cartouche</b> : le nom, dans la police du thème, qui se réduit tout seul si le nom est long.</li>
+        <li><b>Le pied</b> : complexité (5 pastilles), type 1 (le style), type 2 (la précision).</li>
+      </ul>
+      <h3>Dans l'éditeur</h3>
+      <ul>
+        <li>Formulaire à gauche, carte au centre, <b>YAML</b> à droite. Les trois restent synchronisés : tu peux aussi taper directement dans le YAML.</li>
+        <li>Illustration : bouton 📁, bouton <b>🌐 Depuis une URL</b>, <kbd>Ctrl</kbd>+<kbd>V</kbd> ou glisser-déposer. <b>Glisser</b> pour la déplacer, <b>molette</b> pour zoomer, <kbd>Maj</kbd>+molette pour tourner.</li>
+        <li><b>Icônes du perso</b> : déclare ici les jetons et transformations propres au perso (rage, ours, serpent…). Ils deviennent utilisables sur la carte perso et dans toutes ses cartes action.</li>
+        <li>Chaque couleur du thème peut être changée. ↺ revient à la couleur du thème.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="actions">
+  <h2>Les cartes action</h2>
+  <div class="two">
+    <div class="demo" id="demo-action"></div>
+    <div>
+      <h3>Anatomie</h3>
+      <ul>
+        <li><b>Logo du perso</b> en haut à gauche ; à droite, <b>★</b> si c'est la carte <b>principale</b> (cadre noir) et le badge <b>x1 / x2 / x3</b> (nombre d'exemplaires).</li>
+        <li><b>Illustration</b>, puis <b>bandeau du titre</b> dans la police du perso (1 ou 2 lignes). Le curseur <b>Hauteur de l'image</b> descend le bandeau pour montrer plus d'image sur les cartes avec peu de texte.</li>
+        <li><b>Lignes d'action</b> : de grosses icônes, séparées par un pointillé s'il y en a deux. Une carte peut aussi n'avoir que du texte.</li>
+        <li><b>Encadré</b> : le texte explicatif, avec du gras et de petites icônes dans les phrases.</li>
+      </ul>
+      <h3>Dans l'éditeur</h3>
+      <ul>
+        <li><b>À gauche</b> : la liste des cartes (ajouter, dupliquer ⧉, monter / descendre, supprimer) et le <b>profil du deck</b>, c'est-à-dire la répartition des types comparée au style du perso.</li>
+        <li><b>À droite</b> : construire les lignes avec la <b>palette</b> (un clic ajoute un élément à la ligne active), <b>glisser</b> les éléments pour les réordonner, <b>double-clic</b> pour changer une valeur (<code>pv+3</code>…).</li>
+        <li><b>Export</b> : « Exporter la carte » ou « Tout exporter ». Avec la case <b>1 fichier par exemplaire</b>, une carte x3 donne 3 PNG.</li>
+        <li>Le <b>type</b> (attaque, défense, soin…) n'apparaît pas sur la carte. Il sert au tri et au profil. La liste se modifie dans <code>config/types.yml</code>.</li>
+      </ul>
+      <div class="callout warn">⚠ L'éditeur d'actions relit <code>perso.yml</code> sur le disque : <b>enregistre la carte perso</b> avant de passer aux actions.</div>
+    </div>
+  </div>
+
+  <h3>Écrire une ligne d'action</h3>
+  <p>Une ligne est une petite phrase de symboles. La palette l'écrit pour toi, mais on peut aussi la taper :</p>
+  <table>
+    <tr><th>Symbole</th><th>Sens</th></tr>
+    <tr><td><code>{code}</code></td><td>une icône (voir la liste plus bas)</td></tr>
+    <tr><td><code>:</code></td><td>« alors » : condition, puis effet</td></tr>
+    <tr><td><code>→</code> ou <code>-&gt;</code></td><td>vers une cible (partenaire, adversaire…)</td></tr>
+    <tr><td><code>|</code></td><td>sépare deux colonnes (deux cas possibles)</td></tr>
+    <tr><td><code>ENSUITE</code></td><td>un mot en capitales devient un petit libellé</td></tr>
+  </table>
+  <h3>Exemples</h3>
+  <table class="ex" id="line-examples"><tr><th>Ce qu'on écrit</th><th>Ce qu'on obtient</th></tr></table>
+
+  <h3>Le texte explicatif</h3>
+<pre>• **Bloquez** {defense} les **Attaques** de vos **Adversaires**.
+• **Blocage réussi** {ok} : récupérez autant de **Points de vie** {pv} que la **Puissance** {xp} des Attaques bloquées.</pre>
+  <p><code>**mot**</code> met en gras, <code>{code}</code> insère une petite icône, et une ligne qui commence par <code>• </code> devient une puce. Si le texte est trop long, il rapetisse tout seul : mieux vaut rester court.</p>
+</section>
+
+<section id="icones">
+  <h2>Les icônes</h2>
+  <h3>Icônes de jeu (cartes action)</h3>
+  <table id="game-icons"><tr><th></th><th>Code</th><th>Sens</th></tr></table>
+  <p class="mut">Plus les icônes propres au perso (<code>{rage}</code>, <code>{ours}</code>…) déclarées dans l'éditeur perso.</p>
+  <h3>Icônes intégrées</h3>
+  <p class="mut">Disponibles pour les logos, objets, cases spéciales, jetons de pouvoir et icônes du perso. On peut aussi importer sa propre image partout (bouton 📁).</p>
+  <div class="grid-ic" id="builtin-icons"></div>
+</section>
+
+<section id="themes">
+  <h2>Les 20 thèmes</h2>
+  <p class="mut">Chaque thème fixe les couleurs (carte, cartouche, pied, jetons, encadré des actions) et une police Google pour le nom. On peut tout surcharger perso par perso.</p>
+  <div class="themes" id="themes-list"></div>
+</section>
+
+<section id="ia">
+  <h2>Faire créer un deck par une IA</h2>
+  <p>Le format YAML est pensé pour qu'une IA écrive des decks complets. Deux fichiers lui servent de mode d'emploi :</p>
+  <ul>
+    <li><a href="GUIDE-IA.md" target="_blank"><code>GUIDE-IA.md</code></a> : guide <b>autonome</b>, à donner à n'importe quelle IA (règles du jeu, règles d'écriture des cartes, format des fichiers, équilibrage, images, vérification) ;</li>
+    <li><code>CLAUDE.md</code> : les consignes du projet pour Claude Code, et <code>SPECS.md</code> : la référence complète des champs.</li>
+  </ul>
+  <ol class="steps">
+    <li>Donner <code>GUIDE-IA.md</code> à l'IA avec la demande, par exemple : <i>« Crée un deck Pokémon de 8 persos, avec pour chacun une mécanique propre et 2 cartes de coopération. »</i> Une IA qui a accès aux fichiers (Claude Code) lit le guide toute seule.</li>
+    <li>L'IA écrit <code>decks/&lt;deck&gt;/deck.yml</code>, <code>PLAN.md</code>, puis <code>&lt;id&gt;/perso.yml</code> et <code>actions.yml</code> pour chaque perso.</li>
+    <li>Ouvrir <a href="deck.html">la visionneuse</a> : chaque perso doit être <b>✅ Complet</b>. Ajuster dans l'éditeur, changer les images (🔎, 🌐).</li>
+    <li>Exporter les PNG (🖼 Exporter tout le deck, puis ⬇️ ZIP).</li>
+  </ol>
+  <div class="callout">On ne recopie pas les personnages, textes ni illustrations du jeu Tag Team : les decks fan-made reprennent un univers (DBZ, Naruto…) pour un usage personnel, avec des mécaniques inventées.</div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <h3>Rien ne s'enregistre / le bouton dossier ne marche pas</h3>
+  <p>Il faut Chromium, Chrome ou Edge, et passer par <code>./serve.sh</code> (adresse <code>http://localhost:8642</code>). Firefox ne sait pas écrire dans un dossier : les fichiers sont alors téléchargés.</p>
+  <h3>Utiliser une image du web</h3>
+  <p>Fais un clic droit sur l'image, puis <b>« Copier l'adresse de l'image »</b>, puis clique le bouton <b>🌐</b> (illustration, logo, icônes…) et colle l'adresse.
+    L'image est téléchargée par le serveur local (<code>./serve.sh</code>) puis rangée dans le dossier du perso, donc la carte ne dépend plus du site.
+    On peut aussi glisser l'image directement depuis l'autre onglet, ou écrire l'URL dans le YAML (<code>image: https://…</code>).</p>
+  <p class="mut">Si ça échoue : l'adresse est peut-être celle de la page et pas celle de l'image, ou le site refuse les téléchargements répétés (erreur 429 : réessaie plus tard). En dernier recours : « Copier l'image », puis <kbd>Ctrl</kbd>+<kbd>V</kbd>. Pense aux droits d'utilisation des images pour un usage autre que personnel.</p>
+  <h3>Les polices ne s'affichent pas</h3>
+  <p>Les polices viennent de Google Fonts : il faut une connexion internet, au moins au premier chargement et pour l'export.</p>
+  <h3>Une icône apparaît en pointillés rouges avec un « ? »</h3>
+  <p>Le code n'est pas reconnu : faute de frappe, ou icône du perso pas encore déclarée dans l'éditeur perso.</p>
+  <h3>J'ai modifié le perso mais les cartes action n'ont pas changé</h3>
+  <p>Enregistre la carte perso, puis recharge la page des actions.</p>
+</section>
+</main>
+
+<script src="vendor/js-yaml.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/game-icons.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/action-renderer.js"></script>
+<script>
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const perso = {
+    nom: 'Brakka', theme: 'braise', logo: 'rune', puissance: 3, complexite: 2, type1: 'Dégâts élevés', type2: 'Métamorphose',
+    pistes: [{ pv: 12, fin: 'ko', speciales: [{ pv: 6, type: 'xp', valeur: 1 }, { pv: 3, type: 'stop' }] }],
+    pouvoir: { modele: 'chaine', cases: 9, icone: 'patte', sommet: '+3' },
+    icones: { rage: { icone: 'patte', couleur: '#b3261e' }, ours: { icone: 'croc', couleur: '#6b3a1a' } },
+  };
+  const action = {
+    titre: 'Fureur de l\'ours', exemplaires: 2, principale: true, type: 'special',
+    actions: ['{rage} : {attaque} | {ours} : {xp+1}', 'ENSUITE {retourner}'],
+    texte: '• Si **Brakka** est en **Rage** {rage} : **Attaquez** {attaque}.\n• Si **l\'Ours** {ours} est visible : gagnez 1 **Cube de Puissance** {xp}.',
+  };
+  const mount = async (host, el, w, h, scale, fin) => {
+    host.style.width = w * scale + 'px'; host.style.height = h * scale + 'px';
+    const sc = document.createElement('div'); sc.style.transform = `scale(${scale})`; sc.appendChild(el);
+    host.appendChild(sc); await fin(el);
+  };
+  const ctx = { perso: TT.normalize(perso), theme: TT.resolvedTheme(TT.normalize(perso)) };
+
+  // exemples de lignes
+  [
+    ['{attaque}', 'Attaquer'],
+    ['{defense}', 'Bloquer'],
+    ['{ok} : {pv+x}', 'Si réussi, alors gagner x PV'],
+    ['{rate} : {xp+1}', 'Si raté, alors gagner 1 de puissance'],
+    ['{pv+2}   {pv+2} → {partenaire}', 'Soigner soi-même et le partenaire'],
+    ['{attaque} → {adversaire}', 'Attaquer un adversaire précis'],
+    ['{rage} : {attaque} | {ours} : {xp+1}', 'Deux cas, selon l\'état du perso'],
+    ['ENSUITE {retourner}', 'Puis retourner le jeton du perso'],
+  ].forEach(([src, sens]) => {
+    $('#line-examples').insertAdjacentHTML('beforeend', `<tr><td><code>${src.replace(/</g, '&lt;')}</code><br><span class="mut">${sens}</span></td><td><div class="line-demo">${TT.renderLine(src, ctx)}</div></td></tr>`);
+  });
+
+  // icônes de jeu
+  [
+    ['attaque', 'Attaquer'], ['defense', 'Bloquer / défendre'], ['ok', 'Si l\'action a réussi'], ['rate', 'Échec, ou annulation : la carte adverse de ce tour est ignorée'],
+    ['partenaire', 'Cible : ton partenaire'], ['adversaire', 'Cible : un adversaire'], ['retourner', 'Retourner le jeton du perso'],
+    ['perso', 'Le perso lui-même (son logo)'], ['xp+1', 'Gagner de la puissance (xp+2, xp+x, xp-1…) ; {xp} seul = petite icône'],
+    ['pv+2', 'Gagner des points de vie (pv+1, pv+x…) ; {pv} seul = petite icône'], ['deg+3', 'Dégâts directs : la cible perd ces PV même si l\'Attaque est bloquée ; {deg} seul = petite icône'],
+  ].forEach(([c, s]) => $('#game-icons').insertAdjacentHTML('beforeend', `<tr><td>${TT.gameIcon(c, ctx)}</td><td><code>{${c}}</code></td><td>${s}</td></tr>`));
+
+  // {codes} dans le texte des sections « Le jeu » et « Écrire des cartes » -> vraies icônes (pas dans <code>)
+  ['#jeu', '#conception'].forEach((sel) => {
+    const walker = document.createTreeWalker($(sel), NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) if (walker.currentNode.parentElement.tagName !== 'CODE' && /\{[^}]+\}/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach((n) => { const span = document.createElement('span');
+      span.innerHTML = n.nodeValue.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\{([^}]+)\}/g, (_, c) => TT.gameIcon(c, ctx, 'gi gi-inline'));
+      n.replaceWith(span); });
+  });
+
+  // icônes intégrées
+  $('#builtin-icons').innerHTML = TT.ICON_NAMES.map((n) => `<div>${TT.iconSvg(n)}${n}</div>`).join('');
+
+  // thèmes
+  $('#themes-list').innerHTML = TT.THEMES.map((t) => `<div class="th">
+    <div class="band" style="background:${t.cartouche};color:${t.nom};--c:${t.contourNom};font-family:'${t.police}'">${t.label.split(' (')[0]}</div>
+    <div class="meta"><span><b style="color:#fff">${t.id}</b> · ${t.police}</span>
+      <span class="sw">${['fond', 'cartouche', 'footer', 'jeton', 'encadre'].map((k) => `<i style="background:${t[k]}"></i>`).join('')}</span></div></div>`).join('');
+  TT.THEMES.forEach((t) => TT.loadFont(t.police));
+
+  // cartes de démonstration
+  await mount($('#demo-perso'), TT.renderCard(perso), TT.CARD.W, TT.CARD.H, 0.36, (el) => TT.finalize(el, perso));
+  await mount($('#demo-action'), TT.renderAction(action, perso), TT.ACTION.W, TT.ACTION.H, 0.5, (el) => TT.finalizeAction(el, perso));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Carte perso — TagTeam Card Generator
+nom: Sœur Ombrelune
+theme: orchidee
+logo: crane
+puissance: 2
+complexite: 4
+type1: Contrôle
+type2: Immortalité
+pistes:
+  - pv: 16
+    fin: [ko, ko, "+1"]
+    boucle: 5
+    speciales: []

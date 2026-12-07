@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# généré par tools/build-index.py (version en ligne)
+decks/index.json

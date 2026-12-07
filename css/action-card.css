@@ -1,0 +1,87 @@
+/* Carte action — 630 × 880 px (63 × 88 mm) */
+.ta-card {
+  position: relative; overflow: hidden; border-radius: 30px; background: var(--cadre);
+  font-family: var(--ui), 'Arial Narrow', sans-serif; box-sizing: border-box; user-select: none;
+  --icon: 92px;
+}
+.ta-card.tt-square { border-radius: 0; }
+.ta-card * { box-sizing: border-box; }
+.ta-inner {
+  position: absolute; inset: 16px; border-radius: 18px; overflow: hidden;
+  background: #f5f2ec; display: flex; flex-direction: column;
+}
+.ta-art { position: relative; flex: none; height: var(--art-h); overflow: hidden; background: var(--fond); }
+.ta-art-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 38px; font-weight: 600; color: rgba(255,255,255,.4);
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,.07) 0 26px, transparent 26px 52px);
+}
+.ta-art-empty small { font-size: 22px; }
+
+/* bandeau du titre */
+.ta-banner {
+  position: relative; flex: none; height: 128px; background: var(--cartouche);
+  display: flex; align-items: center; justify-content: center; padding: 14px 26px;
+  box-shadow: 0 -5px 10px rgba(0,0,0,.25), 0 5px 8px rgba(0,0,0,.18); z-index: 1;
+}
+.ta-banner::before, .ta-banner::after { content: ''; position: absolute; left: 0; right: 0; height: 4px; background: var(--filet); }
+.ta-banner::before { top: 8px; } .ta-banner::after { bottom: 8px; }
+.ta-title { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.ta-title span {
+  display: block; font-family: var(--police), serif; font-size: 66px; line-height: 1.0;
+  color: var(--nom); -webkit-text-stroke: 7px var(--contour); paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--contour); padding: 4px 6px;
+}
+
+/* corps */
+.ta-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 18px 16px; gap: 12px; overflow: hidden; }
+.ta-actions { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 0; }
+.ta-actions.ta-empty { flex: 1 1 0; }
+.ta-sep { height: 0; border-top: 4px dotted #b9b3a8; margin: 2px 30px; }
+.al-row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.al-col { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.al-bar { width: 4px; align-self: stretch; background: #c9c2b6; border-radius: 2px; margin: 4px 0; }
+.al-colon { font-size: calc(var(--icon) * .55); font-weight: 700; color: #5a5650; line-height: 1; }
+.al-label { font-size: calc(var(--icon) * .36); font-weight: 700; color: #5a5650; text-transform: uppercase; letter-spacing: 1px; }
+
+.gi { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.gi > svg, .gi > img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gi-big { width: var(--icon); height: var(--icon); filter: drop-shadow(0 3px 2px rgba(0,0,0,.3)); }
+.gi-arrow { width: calc(var(--icon) * .62); height: calc(var(--icon) * .4); margin: 0 -8px; }
+
+/* encadré de texte */
+.ta-text {
+  flex: none; background: var(--encadre); color: #fff; border-radius: 18px;
+  padding: 14px 18px; font-size: 27px; line-height: 1.18; text-align: center;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.12);
+}
+.ta-text p { margin: 0; }
+/* icône intégrée à la couleur du thème : en blanc dans l'encadré, sinon elle se confond avec le fond */
+.ta-text .gi-inline svg[data-tc] { fill: #fff; color: #fff; }
+.ta-text p + p { margin-top: .25em; }
+.ta-text .rt-li::before { content: '• '; }
+.ta-text b { font-weight: 700; }
+.gi-inline { width: 1.15em; height: 1.15em; vertical-align: -0.22em; margin: 0 .05em; }
+
+/* en-tête */
+.ta-logo {
+  position: absolute; left: 30px; top: 30px; width: 80px; height: 80px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--cartouche); padding: 12px; color: var(--cartouche);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 5px rgba(0,0,0,.35);
+}
+.ta-logo .tt-ico { width: 100%; height: 100%; object-fit: contain; }
+.ta-corner { position: absolute; right: 30px; top: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ta-star {
+  width: 74px; height: 74px; border-radius: 50%; background: #141414; border: 4px solid #fff;
+  display: flex; align-items: center; justify-content: center; color: #fff; padding: 13px;
+  box-shadow: 0 3px 5px rgba(0,0,0,.35);
+}
+.ta-star svg { width: 100%; height: 100%; }
+.ta-count {
+  min-width: 52px; height: 40px; padding: 0 8px; border-radius: 8px; background: rgba(20,20,20,.82);
+  color: #fff; font-size: 27px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  border: 2px solid rgba(255,255,255,.5);
+}
+/* carte sans ligne d'action : l'encadré se centre dans la zone */
+.ta-body:has(.ta-empty) { justify-content: center; }
+.ta-actions.ta-empty { display: none; }

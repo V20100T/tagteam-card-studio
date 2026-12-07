@@ -1,0 +1,24 @@
+# Carte perso — TagTeam Card Generator (voir SPECS.md pour le détail des champs)
+nom: Brakka
+theme: braise
+logo: rune
+puissance: 3
+complexite: 2
+type1: Dégâts élevés
+type2: Métamorphose
+pistes:
+  - pv: 12
+    fin: ko
+    speciales:
+      - {pv: 6, type: xp, valeur: 1}
+      - {pv: 3, type: stop}
+pouvoir:
+  modele: chaine
+  cases: 9
+  icone: patte
+  sommet: "+3"
+icones:
+  rage: {icone: patte, couleur: "#b3261e"}
+  ours: {icone: croc, couleur: "#6b3a1a"}
+jetons:            # planche de jetons à imprimer (recto / verso)
+  - {nom: "Rage / Ours", faces: [rage, ours], nombre: 1}

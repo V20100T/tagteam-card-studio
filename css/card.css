@@ -1,0 +1,106 @@
+/* Carte perso — unité : 10 px = 1 mm (800 × 1540 px = 80 × 154 mm) */
+.tt-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--fond);
+  font-family: var(--ui), 'Arial Narrow', sans-serif;
+  color: #fff;
+  box-sizing: border-box;
+  user-select: none;
+}
+.tt-card.tt-square { border-radius: 0; }
+.tt-card * { box-sizing: border-box; }
+
+/* Illustration */
+.tt-bg { position: absolute; inset: 0; overflow: hidden; }
+.tt-bg-img { position: absolute; max-width: none; transform-origin: center center; pointer-events: none; }
+.tt-bg-empty {
+  position: absolute; inset: 0 0 var(--footer-h) 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  font-size: 46px; font-weight: 600; color: rgba(255,255,255,.35); line-height: 1.2;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,.06) 0 30px, transparent 30px 60px);
+}
+.tt-bg-empty small { font-size: 28px; }
+
+.tt-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+
+/* En-tête */
+.tt-logo {
+  position: absolute; left: 34px; top: 34px; width: 112px; height: 112px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--nom);
+  filter: drop-shadow(0 3px 0 var(--contour)) drop-shadow(0 0 2px var(--contour));
+}
+.tt-logo .tt-ico { width: 100%; height: 100%; object-fit: contain; }
+.tt-logo-cadre {
+  background: var(--cartouche); border: 5px solid var(--filet); border-radius: 18px; padding: 14px;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,.35));
+}
+.tt-top-right {
+  position: absolute; right: 30px; top: 30px; display: flex; gap: 14px; align-items: center;
+}
+.tt-power-hex { position: relative; width: 100px; height: 100px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.35)); }
+.tt-power-hex svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tt-power-hex span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 58px; font-weight: 700; color: #fff; padding-top: 2px;
+}
+.tt-item {
+  position: relative; width: 92px; height: 92px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--item) 70%, #fff), var(--item));
+  border: 6px solid #fff; box-shadow: 0 4px 4px rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.tt-item .tt-ico { width: 72%; height: 72%; object-fit: contain; opacity: .9; }
+.tt-item span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 50px; font-weight: 700; color: #fff;
+  text-shadow: 0 0 6px var(--item), 0 0 3px var(--item), 0 2px 0 rgba(0,0,0,.4);
+}
+
+/* Cartouche du nom */
+.tt-cartouche {
+  position: absolute; left: 0; right: 0; top: var(--cart-top); height: var(--cart-h);
+  background: var(--cartouche);
+  display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 34px;
+  box-shadow: 0 -6px 12px rgba(0,0,0,.25);
+}
+.tt-cartouche::before, .tt-cartouche::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 5px; background: var(--filet);
+}
+.tt-cartouche::before { top: 10px; }
+.tt-cartouche::after { bottom: 10px; }
+.tt-name { flex: 1; min-width: 0; text-align: center; overflow: hidden; }
+.tt-name span {
+  display: inline-block; white-space: nowrap; line-height: 1.15; padding: 0 8px;
+  font-family: var(--police), serif; font-size: 112px;
+  color: var(--nom);
+  -webkit-text-stroke: 9px var(--contour);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--contour);
+  letter-spacing: 1px;
+}
+.tt-orn { font-size: 46px; color: var(--filet); flex: none; }
+
+/* Pied de carte */
+.tt-footer {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--footer-h);
+  background: var(--footer); color: var(--footer-tx);
+  display: grid; grid-template-columns: 1.05fr 1fr 1fr; align-items: center;
+  padding: 6px 10px 14px;
+}
+.tt-col {
+  height: 76%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; line-height: 1.0; padding: 0 10px;
+}
+.tt-col + .tt-col { border-left: 2px solid color-mix(in srgb, var(--footer-tx) 45%, transparent); }
+.tt-dots { display: flex; gap: 7px; }
+.tt-dots i {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--footer-tx); display: block;
+}
+.tt-dots i.on { background: var(--footer-tx); }
+.tt-cx-l { font-size: 21px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px; }
+.tt-t1 { font-size: 31px; font-weight: 700; }
+.tt-t2 { font-size: 31px; font-weight: 500; }

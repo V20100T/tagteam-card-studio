@@ -1,0 +1,11 @@
+# Types de cartes action (servent au tri et au profil du perso, pas affichés sur la carte).
+# icone : un code d'icône de jeu ({attaque}, {defense}, {pv+1}…) ou une icône intégrée.
+# Ajoute librement des lignes.
+types:
+  - {id: attaque,   label: Attaque,    icone: attaque,    couleur: "#d7262e"}
+  - {id: defense,   label: Défense,    icone: defense,    couleur: "#3f74b8"}
+  - {id: soin,      label: Soin / PV,  icone: pv+1,       couleur: "#3dbb3d"}
+  - {id: puissance, label: Puissance,  icone: xp+1,       couleur: "#5b4cc4"}
+  - {id: soutien,   label: Soutien,    icone: partenaire, couleur: "#2a8be0"}
+  - {id: controle,  label: Contrôle,   icone: adversaire, couleur: "#f08a24"}
+  - {id: special,   label: Spécial,    icone: etoile,     couleur: "#8a8a96"}
