@@ -1,0 +1,19 @@
+# Carte perso — deck Famille Apéro
+# Jeton posé côté Pantoufle au début du Combat.
+nom: "Maman Sylvie"
+theme: braise
+logo: eclair
+puissance: 2
+complexite: 3
+type1: "Contrôle"
+type2: "Tout vole"
+pistes:
+  - pv: 16
+    fin: ko
+    speciales: [{pv: 8, type: xp, valeur: 1}, {pv: 3, type: stop}]
+icones:
+  pantoufle: {icone: patte, couleur: "#b5533c"}
+  cocotte: {icone: flamme, couleur: "#5d6d7e"}
+jetons:
+  - {nom: "Pantoufle / Cocotte", faces: [pantoufle, cocotte], nombre: 1}
+fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/We_Can_Do_It%21.jpg/960px-We_Can_Do_It%21.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}

@@ -1,0 +1,54 @@
+# Cartes action — deck Famille Apéro
+cartes:
+  - titre: "MÉGA ROT"
+    principale: true
+    exemplaires: 1
+    type: special
+    fond: {image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Smiling_Baby.jpg", dx: 0, dy: 160, zoom: 1, rotation: 0}
+    actions: ["{bulle} {bulle} {bulle} {bulle} : {deg+3} → {adversaire} {adversaire}", "SINON {bulle}"]
+    texte: |
+      • **4 Bulles** {bulle} : BEUUUURP ! **3 dégâts directs** {deg} aux **deux Adversaires** {adversaire}. Les vitres tremblent.
+      • Sinon, gagnez **1 Bulle**.
+  - titre: "Biberon cul sec"
+    exemplaires: 3
+    type: soin
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Glass_of_baby_bottle_with_milk_teteo160.jpg/960px-Glass_of_baby_bottle_with_milk_teteo160.jpg", dx: 0, dy: 60, zoom: 1, rotation: 0}
+    actions: ["{pv+1}", "{bulle}"]
+    texte: |
+      À la tienne ! Récupérez **1 PV** {pv} et gagnez **1 Bulle** {bulle}.
+  - titre: "Couche surprise"
+    exemplaires: 2
+    type: attaque
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Diapers_in_the_trash_%281119014023%29.jpg/960px-Diapers_in_the_trash_%281119014023%29.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{propre} : {attaque} | {pleine} : {deg+2}", "ENSUITE {retourner}"]
+    texte: |
+      • **Propre** {propre} : **Attaquez** {attaque}.
+      • **Pleine** {pleine} : **2 dégâts directs** {deg}.
+      • **ENSUITE**, retournez le jeton {retourner}.
+  - titre: "Purée de carottes volante"
+    exemplaires: 1
+    type: controle
+    actions: ["{adversaire} {xp-1}", "{bulle}"]
+    texte: |
+      Une cuillère pour Papa… dans l'œil. L'**Adversaire** {adversaire} perd **1 Cube** {xp}. Gagnez **1 Bulle** {bulle}.
+  - titre: "Sirène de 3 h du matin"
+    exemplaires: 1
+    type: controle
+    actions: ["{adversaire} {rate}"]
+    texte: |
+      « C'est ton tour. — Non, le tien. » La carte de l'**Adversaire** {adversaire} est **annulée** {rate}.
+    duo: {avec: "Papa Didier", persos: [papa-didier], texte: "{deg+2}", nemesis: true}
+  - titre: "Trop mignonne pour être punie"
+    exemplaires: 1
+    type: defense
+    actions: ["{defense}", "{ok} : {xp+1}"]
+    texte: |
+      Areuh. **Bloquez** {defense} ; **réussi** {ok} : gagnez **1 Cube** {xp}.
+  - titre: "Accrochée à Maman"
+    exemplaires: 1
+    type: soutien
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/059_Baby_baboon_holding_to_its_mother_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg/960px-059_Baby_baboon_holding_to_its_mother_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg", dx: 0, dy: 90, zoom: 1, rotation: 0}
+    actions: ["{xp+1} → {partenaire}", "{pv+1}"]
+    texte: |
+      Impossible à décoller. Votre **Partenaire** {partenaire} gagne **1 Cube** {xp}, vous récupérez **1 PV** {pv}.
+    duo: {avec: "Maman Sylvie", persos: [maman-sylvie], texte: "{pv+2} → {partenaire}"}

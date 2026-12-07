@@ -27,6 +27,7 @@ js/zip.js               ZIP dans le navigateur (export PNG sans serveur, sauvega
 tools/build-index.py    génère decks/index.json pour la version en ligne (non versionné)
 config/types.yml        types de cartes action (outil uniquement, pas affichés sur la carte)
 deck.html               visionneuse des decks (via /api/decks) + export PNG en masse (/api/export, écrase) et ZIP (/api/zip)
+decks-perso/                        decks personnels, même structure (ignoré par git, dépôt privé séparé)
 decks/<deck>/deck.yml               un deck = un univers (nom, description, thème proposé)
 decks/<deck>/<id>/perso.yml         un perso
 decks/<deck>/<id>/actions.yml       ses cartes action
@@ -58,7 +59,9 @@ description: Deck fan-made, usage personnel.
 theme: sable        # thème proposé aux nouveaux persos du deck
 ```
 Option `icones:` : icônes communes à tout le deck, héritées par ses persos (ex. DBZ : `ki`, `senzu`, `boule`).
-Deck fourni : `exemple` (démo, persos originaux). Les decks personnels ne sont pas dans ce dépôt public : ne pas les y ajouter.
+Decks fournis (publics, dans `decks/`) : `exemple` (démo) et `famille-apero` (6 persos, exemple complet avec duos, némésis et jetons ; crédits des images dans son CREDITS.md).
+**Decks personnels : dans `decks-perso/`**, même format. Ce dossier est ignoré par ce dépôt public et a son propre dépôt git privé. Tout nouveau deck va là, sauf demande explicite ; ne jamais l'ajouter au dépôt public (pas de `git add -f`). Lire `decks-perso/CLAUDE.md` s'il existe.
+`serve.py` réunit les deux dossiers : `decks-perso/<deck>/` est servi sous `/decks/<deck>/`.
 Après avoir écrit des fichiers, vérifier `deck.html` : le badge de cohérence doit être ⛔-free (seules les illustrations manquantes sont attendues).
 
 ## Créer un perso : `decks/<deck>/<id>/perso.yml`

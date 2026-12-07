@@ -1,0 +1,53 @@
+# Cartes action — deck Famille Apéro
+cartes:
+  - titre: "Selon mes calculs…"
+    principale: true
+    exemplaires: 1
+    type: special
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Pure-mathematics-formul%C3%A6-blackboard.jpg/960px-Pure-mathematics-formul%C3%A6-blackboard.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{neurone} {neurone} {neurone} : {adversaire} {rate} {deg+3}", "SINON {neurone}"]
+    texte: |
+      • Dépensez **3 Neurones** {neurone} : la carte de l'**Adversaire** {adversaire} est **annulée** {rate} et il subit **3 dégâts directs** {deg}.
+      • Sinon, gagnez **1 Neurone**.
+  - titre: "En fait, techniquement…"
+    exemplaires: 2
+    type: controle
+    actions: ["{adversaire} {xp-1}", "{neurone}"]
+    texte: |
+      Il corrige la maîtresse, le curé et Papa. L'**Adversaire** {adversaire} perd **1 Cube** {xp}. Gagnez **1 Neurone** {neurone}.
+  - titre: "Robot-tourte"
+    exemplaires: 2
+    type: attaque
+    fond: {image: "https://live.staticflickr.com/7348/16209837630_07da24c720_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{attaque}", "{xp+1}"]
+    texte: |
+      Le goûter de Mamie, deux roues, une pile. **Attaquez** {attaque}, puis gagnez **1 Cube** {xp}.
+  - titre: "Rempart d'encyclopédies"
+    exemplaires: 2
+    type: defense
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/%E7%A9%8D%E3%82%93%E8%AA%AD%40Dec_5%2C2010_%285233729309%29.jpg/960px-%E7%A9%8D%E3%82%93%E8%AA%AD%40Dec_5%2C2010_%285233729309%29.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{defense}", "{ok} : {neurone}"]
+    texte: |
+      Dix-sept tomes, reliés cuir. **Bloquez** {defense} ; **réussi** {ok} : gagnez **1 Neurone** {neurone}.
+  - titre: "J'ai changé le code du wifi"
+    exemplaires: 1
+    type: controle
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Wireless_router%2C_internal_components_%28LevelOne_WBR-6002%29.jpg/960px-Wireless_router%2C_internal_components_%28LevelOne_WBR-6002%29.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{adversaire} {attaque} : {rate}", "{neurone}"]
+    texte: |
+      Si l'**Adversaire** {adversaire} **Attaque** ce tour-ci, son Attaque est **annulée** {rate}. Gagnez **1 Neurone** {neurone}.
+    duo: {avec: "Kévin", persos: [kevin], texte: "{deg+2}", nemesis: true}
+  - titre: "Le volcan au vinaigre"
+    exemplaires: 1
+    type: attaque
+    actions: ["{deg+2} → {adversaire}", "{neurone}"]
+    texte: |
+      La nappe de Mamie ne s'en remettra pas. **2 dégâts directs** {deg} et **1 Neurone** {neurone}.
+  - titre: "Goûter de 16 h 30 précises"
+    exemplaires: 1
+    type: soin
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Pain_au_chocolat_accompagn%C3%A9_de_lait.jpg/960px-Pain_au_chocolat_accompagn%C3%A9_de_lait.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{pv+2}", "{neurone}"]
+    texte: |
+      Pain au chocolat. Ou chocolatine : il a un exposé là-dessus. Récupérez **2 PV** {pv} et **1 Neurone** {neurone}.
+    duo: {avec: "Mamie Marie-Chantal", persos: [mamie-marie-chantal], texte: "{xp+1}"}

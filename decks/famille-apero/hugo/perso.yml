@@ -1,0 +1,17 @@
+# Carte perso — deck Famille Apéro
+# 10 ans, le petit blond.
+nom: "Hugo"
+theme: azur
+logo: oeil
+puissance: 1
+complexite: 4
+type1: "Contrôle"
+type2: "Intello geek"
+pistes:
+  - pv: 14
+    fin: ko
+    speciales: [{pv: 7, type: xp, valeur: 1}]
+pouvoir: {modele: chaine, cases: 5, icone: neurone, sommet: "+1"}
+icones:
+  neurone: {icone: eclair, couleur: "#1c7ed6"}
+fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ammi_Phillips%2C_American_-_Blond_Boy_with_Primer%2C_Peach%2C_and_Dog_-_Google_Art_Project.jpg/960px-Ammi_Phillips%2C_American_-_Blond_Boy_with_Primer%2C_Peach%2C_and_Dog_-_Google_Art_Project.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}

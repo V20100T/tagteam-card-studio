@@ -1,0 +1,16 @@
+# Carte perso — deck Famille Apéro
+nom: "Papa Didier"
+theme: ambre
+logo: goutte
+puissance: 2
+complexite: 2
+type1: "Dégâts élevés"
+type2: "Met la pression"
+pistes:
+  - pv: 18
+    fin: ko
+    speciales: [{pv: 9, type: xp, valeur: 1}]
+pouvoir: {modele: chaine, cases: 5, icone: pression, sommet: "+1"}
+icones:
+  pression: {icone: goutte, couleur: "#d8920f"}
+fond: {image: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Frans_Hals_-_The_Merry_Drinker_-_WGA11095.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}

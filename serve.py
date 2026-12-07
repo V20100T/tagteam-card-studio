@@ -5,6 +5,8 @@
 - /proxy?url=https://... : télécharge une image du web côté serveur et la renvoie.
   Les sites qui bloquent la copie dans le navigateur (CORS) passent ainsi quand même,
   et l'export PNG peut embarquer l'image.
+- Decks : decks/ (fournis, publics) et decks-perso/ (personnels, ignorés par git) sont réunis ;
+  les deux sont servis sous /decks/<deck>/. À id égal, decks/ l'emporte.
 """
 import http.server
 import io
@@ -20,13 +22,30 @@ import urllib.request
 PORT = int(os.environ.get("PORT", "8642"))
 MAX_BYTES = 30 * 1024 * 1024  # 30 Mo
 ROOT = os.path.dirname(os.path.abspath(__file__))
+DECK_DIRS = [os.path.join(ROOT, "decks"), os.path.join(ROOT, "decks-perso")]
 CACHE = {}          # url -> (content-type, octets) : une image n'est téléchargée qu'une fois par session
 CACHE_MAX = 40
+
+
+def deck_dir(deck):
+    """Dossier d'un deck, dans decks/ ou decks-perso/ (decks/ par défaut s'il n'existe pas)."""
+    for base in DECK_DIRS:
+        if os.path.isfile(os.path.join(base, deck, "deck.yml")):
+            return os.path.join(base, deck)
+    return os.path.join(DECK_DIRS[0], deck)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=ROOT, **kw)
+
+    def translate_path(self, path):
+        """/decks/<deck>/… : cherche aussi le deck dans decks-perso/."""
+        full = super().translate_path(path)
+        parts = os.path.relpath(full, ROOT).split(os.sep)
+        if len(parts) > 2 and parts[0] == "decks":
+            return os.path.join(deck_dir(parts[1]), *parts[2:])
+        return full
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
@@ -57,7 +76,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not (self.safe(deck) and (not perso or self.safe(perso)) and self.safe(name) and name.lower().endswith(".png")):
             return self.fail(400, "Paramètres invalides")
         # sans perso : PNG du deck (dos des cartes) dans decks/<deck>/export/
-        pdir = os.path.join(ROOT, "decks", deck, perso) if perso else os.path.join(ROOT, "decks", deck)
+        pdir = os.path.join(deck_dir(deck), perso) if perso else deck_dir(deck)
         if not os.path.isfile(os.path.join(pdir, "perso.yml" if perso else "deck.yml")):
             return self.fail(404, "Perso introuvable")
         size = int(self.headers.get("Content-Length") or 0)
@@ -81,7 +100,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         is_img = bool(re.search(r"\.(png|jpe?g|webp|gif|svg|avif)$", path, re.I))
         if not (self.safe(deck) and self.safe(perso) and ok_path and (is_yaml or is_img)):
             return self.fail(400, "Paramètres invalides")
-        ddir = os.path.join(ROOT, "decks", deck)
+        ddir = deck_dir(deck)
         if not os.path.isfile(os.path.join(ddir, "deck.yml")):
             return self.fail(404, "Deck introuvable")
         size = int(self.headers.get("Content-Length") or 0)
@@ -99,7 +118,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         deck, perso = q.get("deck", [""])[0], q.get("perso", [""])[0]
         if not self.safe(deck) or (perso and not self.safe(perso)):
             return self.fail(400, "Paramètres invalides")
-        ddir = os.path.join(ROOT, "decks", deck)
+        ddir = deck_dir(deck)
         if not os.path.isdir(ddir):
             return self.fail(404, "Deck introuvable")
         buf, n = io.BytesIO(), 0
@@ -132,12 +151,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def api_decks(self):
-        """Liste decks/<deck>/deck.yml et leurs persos (dossiers avec perso.yml). Le YAML est renvoyé brut."""
-        base = os.path.join(ROOT, "decks")
+        """Liste les deck.yml de decks/ et decks-perso/ et leurs persos (dossiers avec perso.yml). Le YAML est renvoyé brut."""
         out = []
-        for d in sorted(os.listdir(base)) if os.path.isdir(base) else []:
-            dp = os.path.join(base, d)
-            if not os.path.isdir(dp):
+        ids = {d for base in DECK_DIRS if os.path.isdir(base) for d in os.listdir(base)}
+        for d in sorted(ids):
+            dp = deck_dir(d)
+            if not os.path.isfile(os.path.join(dp, "deck.yml")):
                 continue
             read = lambda p: open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
             persos = []

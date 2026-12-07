@@ -1,0 +1,52 @@
+# Cartes action — deck Famille Apéro
+cartes:
+  - titre: "Un petit billet, mon chéri"
+    principale: true
+    exemplaires: 1
+    type: soutien
+    fond: {image: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Napol%C3%A9on1857_h.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{louis} : {xp+2} → {partenaire}"]
+    texte: |
+      « Ne le dis pas à ta mère. » Dépensez **1 Louis** {louis} : votre **Partenaire** {partenaire} gagne **2 Cubes** {xp}.
+  - titre: "Vous avez grossi, non ?"
+    exemplaires: 2
+    type: attaque
+    actions: ["{deg+2} → {adversaire}"]
+    texte: |
+      Dit avec un grand sourire. Infligez **2 dégâts directs** {deg}.
+    duo: {avec: "Maman Sylvie", persos: [maman-sylvie], texte: "{deg+1}", nemesis: true}
+  - titre: "Coup de sac en croco"
+    exemplaires: 2
+    type: attaque
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Red_Crocodile_Kelly_Bag.jpg/960px-Red_Crocodile_Kelly_Bag.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{attaque}", "{louis}"]
+    texte: |
+      Il pèse le prix d'une Clio. **Attaquez** {attaque} et gagnez **1 Louis** {louis}.
+    duo: {avec: "Papa Didier", persos: [papa-didier], texte: "{deg+1}", nemesis: true}
+  - titre: "Pas touche à l'argenterie"
+    exemplaires: 2
+    type: defense
+    actions: ["{defense}", "{ok} : {louis}"]
+    texte: |
+      Elle recompte les petites cuillères. **Bloquez** {defense} ; **réussi** {ok} : gagnez **1 Louis** {louis}.
+  - titre: "Je vous déshérite !"
+    exemplaires: 1
+    type: controle
+    actions: ["{louis} {louis} : {adversaire} {xp-2}"]
+    texte: |
+      Le notaire est en numéro court. Dépensez **2 Louis** {louis} : l'**Adversaire** {adversaire} perd **2 Cubes** {xp}.
+  - titre: "Du champagne, pas du mousseux"
+    exemplaires: 1
+    type: puissance
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg/960px-Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{xp+1} | {xp+1} → {partenaire}"]
+    texte: |
+      Le cubi de Didier ? Jamais. Vous et votre **Partenaire** {partenaire} gagnez **1 Cube** {xp}.
+  - titre: "Macarons, petit doigt levé"
+    exemplaires: 1
+    type: soin
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Ladur%C3%A9e_Macaron.jpg/960px-Ladur%C3%A9e_Macaron.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{pv+2} | {pv+2} → {partenaire}"]
+    texte: |
+      On ne trempe pas, Hugo. Vous et votre **Partenaire** {partenaire} récupérez **2 PV** {pv}.
+    duo: {avec: "Hugo", persos: [hugo], texte: "{louis}"}

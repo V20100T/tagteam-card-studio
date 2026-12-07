@@ -1,0 +1,55 @@
+# Cartes action — deck Famille Apéro
+cartes:
+  - titre: "Ça va voler !"
+    principale: true
+    exemplaires: 1
+    type: special
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/We_Can_Do_It%21.jpg/960px-We_Can_Do_It%21.jpg", dx: 0, dy: 10, zoom: 1, rotation: 0}
+    actions: ["{pantoufle} : {attaque} | {cocotte} : {deg+2}", "ENSUITE {retourner}"]
+    texte: |
+      • **Pantoufle** {pantoufle} : **Attaquez** {attaque}.
+      • **Cocotte** {cocotte} : **2 dégâts directs** {deg}.
+      • **ENSUITE**, retournez le jeton {retourner}.
+  - titre: "Pantoufle à tête chercheuse"
+    exemplaires: 2
+    type: attaque
+    fond: {image: "https://live.staticflickr.com/3395/3670610021_a4faeec6b5_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{attaque}", "{retourner}"]
+    texte: |
+      Elle tourne dans les couloirs. **Attaquez** {attaque}, puis retournez le jeton {retourner}.
+    duo: {avec: "Mamie Marie-Chantal", persos: [mamie-marie-chantal], texte: "{deg+1}", nemesis: true}
+  - titre: "La cocotte va péter"
+    exemplaires: 1
+    type: attaque
+    fond: {image: "https://live.staticflickr.com/4059/4323640485_ed1ffc24ee_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{cocotte} : {deg+3}", "ENSUITE {retourner}"]
+    texte: |
+      Pschhhh… Si la **Cocotte** {cocotte} est visible : **3 dégâts directs** {deg}. **ENSUITE**, retournez le jeton {retourner}.
+  - titre: "À TAAAAABLE !"
+    exemplaires: 2
+    type: soin
+    fond: {image: "https://live.staticflickr.com/3192/3034985495_b956ea9bb4_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{pv+2} | {pv+2} → {partenaire}"]
+    texte: |
+      Raclette en plein mois d'août. Vous et votre **Partenaire** {partenaire} récupérez **2 PV** {pv}.
+  - titre: "C'est pas un hôtel, ici !"
+    exemplaires: 2
+    type: defense
+    actions: ["{defense}", "{ok} : {deg+1}"]
+    texte: |
+      Et le linge, il se plie tout seul ? **Bloquez** {defense} ; **réussi** {ok} : **1 dégât direct** {deg}.
+  - titre: "KÉV… HUG… ROSALIE !"
+    exemplaires: 1
+    type: controle
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/The_Scream_Pastel.jpg/960px-The_Scream_Pastel.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{adversaire} {rate}"]
+    texte: |
+      Elle se trompe de prénom deux fois, mais tout le quartier s'arrête : la carte de l'**Adversaire** {adversaire} est **annulée** {rate}.
+  - titre: "Rosé piscine"
+    exemplaires: 1
+    type: puissance
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Ros%C3%A9_wine_-_July_2023_-_Sarah_Stierch_01-cropped.jpg/960px-Ros%C3%A9_wine_-_July_2023_-_Sarah_Stierch_01-cropped.jpg", dx: 0, dy: 100, zoom: 1, rotation: 0}
+    actions: ["{xp+1} | {xp+1} → {partenaire}"]
+    texte: |
+      Trois glaçons, zéro enfant. Vous et votre **Partenaire** {partenaire} gagnez **1 Cube** {xp}.
+    duo: {avec: "Papa Didier", persos: [papa-didier], texte: "{pv+2}"}

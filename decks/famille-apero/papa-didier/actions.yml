@@ -1,0 +1,60 @@
+# Cartes action — deck Famille Apéro
+cartes:
+  - titre: "Je compte jusqu'à 3…"
+    principale: true
+    exemplaires: 1
+    type: special
+    fond: {image: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Frans_Hals_-_The_Merry_Drinker_-_WGA11095.jpg", dx: 0, dy: 90, zoom: 1, rotation: 0}
+    actions: ["{pression} {pression} {pression} : {attaque} {deg+3}", "SINON {pression}"]
+    texte: |
+      • Un… deux… deux et demi… Dépensez **3 Pressions** {pression} : **Attaquez** {attaque} et infligez **3 dégâts directs** {deg}.
+      • Sinon, gagnez **1 Pression**.
+  - titre: "Une pression, une !"
+    exemplaires: 2
+    type: puissance
+    fond: {image: "https://live.staticflickr.com/8037/7954214318_ce0251c8bf_b.jpg", dx: 0, dy: 130, zoom: 1, rotation: 0}
+    actions: ["{xp+1}", "{pression}"]
+    texte: |
+      La seule qu'il supporte. Gagnez **1 Cube** {xp} et **1 Pression** {pression}.
+  - titre: "Touche pas à mes braises"
+    exemplaires: 2
+    type: attaque
+    fond: {image: "https://live.staticflickr.com/8164/7488669002_7763fdfb25_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{attaque}", "{pression}"]
+    texte: |
+      Le barbecue, c'est SON domaine. **Attaquez** {attaque} à la pince et gagnez **1 Pression** {pression}.
+    duo: {avec: "Mamie Marie-Chantal", persos: [mamie-marie-chantal], texte: "{deg+1}", nemesis: true}
+  - titre: "Saucisson, pinard, silence"
+    exemplaires: 1
+    type: soin
+    fond: {image: "https://live.staticflickr.com/2606/4076705766_624d6f02ee_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{pv+2} | {pv+2} → {partenaire}"]
+    texte: |
+      19 h : l'apéro est sacré. Vous et votre **Partenaire** {partenaire} récupérez **2 PV** {pv}.
+  - titre: "Coup de baguette"
+    exemplaires: 1
+    type: attaque
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG/960px-Boulangerie_de_Saint-Maurice-de-Beynost_%28Ain%2C_France%29_-_des_baguettes_de_pain.JPG", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{attaque}", "{ok} : {pv+1}"]
+    texte: |
+      Pas trop cuite, mais bien dure. **Attaquez** {attaque} ; **réussie** {ok} : mangez le quignon, **1 PV** {pv}.
+  - titre: "Je ne dors pas, je réfléchis"
+    exemplaires: 1
+    type: defense
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Joseph_Ducreux_%28French%29_-_Self-Portrait%2C_Yawning_-_Google_Art_Project.jpg/960px-Joseph_Ducreux_%28French%29_-_Self-Portrait%2C_Yawning_-_Google_Art_Project.jpg", dx: 0, dy: 160, zoom: 1, rotation: 0}
+    actions: ["{defense}", "{ok} : {pv+2}"]
+    texte: |
+      Sieste devant le Tour de France. **Bloquez** {defense} ; **réussi** {ok} : récupérez **2 PV** {pv}.
+  - titre: "Coach du bord de touche"
+    exemplaires: 1
+    type: soutien
+    actions: ["{xp+1} → {partenaire}", "{pression}"]
+    texte: |
+      « L'ARBITRE, T'AS BESOIN DE LUNETTES ? » Votre **Partenaire** {partenaire} gagne **1 Cube** {xp}, vous **1 Pression** {pression}.
+    duo: {avec: "Kévin", persos: [kevin], texte: "{xp+1}"}
+  - titre: "T'as vu l'heure ?!"
+    exemplaires: 1
+    type: controle
+    actions: ["{adversaire} {xp-1}", "{pression}"]
+    texte: |
+      Il est 22 h 04. L'**Adversaire** {adversaire} perd **1 Cube** {xp}. Gagnez **1 Pression** {pression}.

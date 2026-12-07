@@ -1,0 +1,53 @@
+# Cartes action — deck Famille Apéro
+cartes:
+  - titre: "Attends, je finis ma partie"
+    principale: true
+    exemplaires: 1
+    type: special
+    fond: {image: "https://live.staticflickr.com/3148/2598963964_b3153b3d0f_b.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{manette} : {xp+1} | {ballon} : {attaque}", "ENSUITE {retourner}"]
+    texte: |
+      • **Manette** {manette} : gagnez **1 Cube** {xp}.
+      • **Ballon** {ballon} : **Attaquez** {attaque}.
+      • **ENSUITE**, retournez le jeton {retourner}.
+  - titre: "Lucarne… du voisin"
+    exemplaires: 2
+    type: attaque
+    actions: ["{attaque}", "{ok} : {xp+1}"]
+    texte: |
+      Superbe frappe, belle vitre. **Attaquez** {attaque} ; **réussie** {ok} : gagnez **1 Cube** {xp}.
+    duo: {avec: "Papa Didier", persos: [papa-didier], texte: "{deg+1}"}
+  - titre: "Rage quit"
+    exemplaires: 1
+    type: attaque
+    actions: ["{manette} : {deg+3}", "ENSUITE {retourner}"]
+    texte: |
+      « ÇA LAGUE ! » Si la **Manette** {manette} est visible : **3 dégâts directs** {deg}. **ENSUITE**, retournez le jeton {retourner}.
+  - titre: "Hein ? Quoi ?"
+    exemplaires: 2
+    type: defense
+    actions: ["{defense}", "{retourner}"]
+    texte: |
+      Casque sur les oreilles, il n'entend rien. **Bloquez** {defense}, puis retournez le jeton {retourner}.
+  - titre: "Razzia dans le frigo"
+    exemplaires: 2
+    type: soin
+    fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Food_Safety_-_Cut_Waste_in_Refrigerators_%2820200605-FSIS-LSC-0096%29.jpg/960px-Food_Safety_-_Cut_Waste_in_Refrigerators_%2820200605-FSIS-LSC-0096%29.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
+    actions: ["{pv+2}", "{retourner}"]
+    texte: |
+      Il a mangé il y a douze minutes. Récupérez **2 PV** {pv} et retournez le jeton {retourner}.
+  - titre: "Footing du dimanche"
+    exemplaires: 1
+    type: soutien
+    actions: ["{xp+1} | {xp+1} → {partenaire}"]
+    texte: |
+      Huit cents mètres, puis la boulangerie. Vous et votre **Partenaire** {partenaire} gagnez **1 Cube** {xp}.
+    duo: {avec: "Papa Didier", persos: [papa-didier], texte: "{pv+2} → {partenaire}"}
+  - titre: "Bagarre de frangins"
+    exemplaires: 1
+    type: controle
+    fond: {image: "https://live.staticflickr.com/5140/5566221210_7d4922edc3_b.jpg", dx: 0, dy: 250, zoom: 1, rotation: 0}
+    actions: ["{attaque}", "{adversaire} {xp-1}"]
+    texte: |
+      « C'est lui qu'a commencé ! » **Attaquez** {attaque} ; l'**Adversaire** {adversaire} perd **1 Cube** {xp}.
+    duo: {avec: "Hugo", persos: [hugo], texte: "{deg+1}", nemesis: true}

@@ -1,0 +1,17 @@
+# Carte perso — deck Famille Apéro
+# Commence avec 3 Louis d'or (objet).
+nom: "Mamie Marie-Chantal"
+theme: royal
+logo: couronne
+puissance: 2
+objet: {icone: louis, valeur: 3}
+complexite: 3
+type1: "Soutien"
+type2: "Ultra bourge"
+pistes:
+  - pv: 15
+    fin: ko
+    speciales: [{pv: 8, type: xp, valeur: 1}]
+icones:
+  louis: {icone: couronne, couleur: "#c79a1b"}
+fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Quentin_Matsys_-_A_Grotesque_old_woman.jpg/960px-Quentin_Matsys_-_A_Grotesque_old_woman.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}

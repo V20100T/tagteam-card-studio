@@ -1,0 +1,19 @@
+# Carte perso — deck Famille Apéro
+# 13 ans, le grand brun. Jeton posé côté Manette au début du Combat.
+nom: "Kévin"
+theme: neon
+logo: poing
+puissance: 2
+complexite: 2
+type1: "Polyvalence"
+type2: "Console et ballon"
+pistes:
+  - pv: 15
+    fin: ko
+    speciales: [{pv: 7, type: xp, valeur: 1}]
+icones:
+  manette: {icone: plus, couleur: "#6a3fd1"}
+  ballon: {icone: soleil, couleur: "#1f9d55"}
+jetons:
+  - {nom: "Manette / Ballon", faces: [manette, ballon], nombre: 1}
+fond: {image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_%282%29.jpg/960px-Manet%2C_Edouard_-_Young_Flautist%2C_or_The_Fifer%2C_1866_%282%29.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}

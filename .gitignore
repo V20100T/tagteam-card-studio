@@ -4,3 +4,6 @@ __pycache__/
 
 # généré par tools/build-index.py (version en ligne)
 decks/index.json
+
+# decks personnels : dépôt git privé séparé (tagteam-decks), jamais dans ce dépôt public
+/decks-perso

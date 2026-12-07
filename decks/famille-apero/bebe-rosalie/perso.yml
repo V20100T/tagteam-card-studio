@@ -1,0 +1,22 @@
+# Carte perso — deck Famille Apéro
+# Toute rose. Jeton posé côté Couche propre au début du Combat.
+nom: "Bébé Rosalie"
+theme: corail
+couleurs: {fond: "#f7a8c8", cartouche: "#e0669b", footer: "#c94f86", jeton: "#fff0f6", jetonBord: "#e0669b"}
+logo: coeur
+puissance: 1
+complexite: 3
+type1: "Dégâts élevés"
+type2: "Méga rot"
+pistes:
+  - pv: 13
+    fin: ko
+    speciales: [{pv: 6, type: xp, valeur: 1}]
+pouvoir: {modele: chaine, cases: 4, icone: bulle, sommet: "BURP"}
+icones:
+  bulle: {icone: tourbillon, couleur: "#e0669b"}
+  propre: {icone: lotus, couleur: "#4db6e2"}
+  pleine: {icone: crane, couleur: "#7a5a1e"}
+jetons:
+  - {nom: "Couche propre / pleine", faces: [propre, pleine], nombre: 1}
+fond: {image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Smiling_Baby.jpg", dx: 0, dy: 0, zoom: 1, rotation: 0}
