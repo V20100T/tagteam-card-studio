@@ -2,7 +2,7 @@
 
 Ce guide se suffit à lui-même : donne-le à n'importe quelle IA (Claude, ChatGPT, Mistral…) avec ta demande,
 par exemple « Crée un deck Pokémon de 8 persos ». L'IA écrit des fichiers YAML ; l'humain les ouvre dans
-`deck.html` / l'éditeur, les valide, ajoute ou change les images et exporte les PNG.
+`deck.html` / l'éditeur (`perso.html`, `actions.html`), les valide, ajoute ou change les images et exporte les PNG.
 
 Référence complète des champs : `SPECS.md`. Règles du jeu détaillées : `aide.html#jeu`.
 
@@ -48,6 +48,8 @@ decks/<deck>/deck.yml                 nom, description, thème proposé, icônes
 decks/<deck>/PLAN.md                  liste des persos et de leurs cartes (mémoire du deck)
 decks/<deck>/<id>/perso.yml           la carte perso
 decks/<deck>/<id>/actions.yml         ses 10 cartes action
+decks/<deck>/notes.md                 facultatif : notes et sources du deck
+decks/<deck>/<id>/notes.md            facultatif : notes et sources du perso
 ```
 `<id>` = nom en minuscules, sans accents, mots séparés par des tirets. **Jamais d'image dans un YAML** (ni base64) :
 un chemin relatif (`fond.jpg`, `actions/x.png`) ou une URL `https://…`.
@@ -127,12 +129,28 @@ automatiquement, mais reste plus lisible courte.
 - Carte perso (800 × 1540) : si l'image est plus haute que la carte, régler `dy` pour garder la tête visible.
 - L'utilisateur remplace ou télécharge les images depuis l'éditeur (🔎 recherche Pinterest, 🌐 téléchargement).
 
-## 6. Vérifier
+## 6. Notes et sources (`notes.md`, facultatif)
+
+Pour tout ce qui ne tient pas sur une carte : d'où vient le coup ou la transformation (épisode, chapitre, album),
+vrais faits derrière une carte satirique, liens, anecdotes. Affiché dans `deck.html`, sous les cartes ; jamais imprimé.
+Markdown simple : titres `#`, listes, `> citation`, `**gras**`, `*italique*`, `[texte](https://…)`. Pas de HTML, de tableau ni d'image.
+
+```markdown
+L'origine du perso, en deux phrases.
+
+## Titre exact de la carte
+- Première utilisation : épisode 95, chapitre 317.
+- Source : [nom de la page](https://…)
+```
+Vérifier chaque numéro d'épisode et chaque fait, et ne mettre que des liens réellement ouverts. Dans le doute, écrire « à vérifier »
+plutôt qu'inventer. Dans un deck satirique, dire clairement ce qui est vrai (avec sa source) et ce qui est une blague.
+
+## 7. Vérifier
 
 Ouvrir `deck.html` (serveur local `python3 serve.py`, puis http://localhost:8642/deck.html) : chaque perso doit
 afficher **✅ Complet**. Le badge liste sinon les icônes inconnues, fichiers manquants, carte ★ absente, etc.
 
-## 7. Règles d'or
+## 8. Règles d'or
 
 - Decks **fan-made** : usage personnel ; on reprend les noms et l'univers, mais les mécaniques et textes sont inventés.
 - On ne recopie **jamais** les persos, textes ou illustrations du jeu Tag Team lui-même.

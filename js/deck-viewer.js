@@ -10,58 +10,21 @@
   let types = [];
   let zoom = +(localStorage.getItem('tt-deck-zoom') || 1);
 
-  let blobUrls = [];
+  const { persoResolver, deckResolver, mountCard } = TT.deckData;
   async function load() {
-    blobUrls.forEach((u) => URL.revokeObjectURL(u)); blobUrls = [];
-    const site = await TT.store.siteDecks(true);
-    const mine = await TT.store.refreshNav();
-    decks = site.filter((d) => !mine.includes(d.id)).map((d) => ({
-      id: d.id, source: TT.LOCAL ? 'serveur' : 'site',
-      info: safeYaml(d.deck),
-      persos: d.persos.map((p) => ({ id: p.id, perso: safeYaml(p.perso), cartes: (safeYaml(p.actions).cartes || []), files: p.files || [] })),
-    }));
-    for (const id of mine) {
-      const nd = await TT.store.loadNavDeck(id);
-      const durls = {};
-      nd.files.forEach((b, n) => { durls[n] = URL.createObjectURL(b); blobUrls.push(durls[n]); });
-      decks.push({
-        id, source: 'navigateur', info: safeYaml(nd.yaml), urls: durls,
-        persos: nd.persos.map((p) => {
-          const urls = {};
-          p.files.forEach((b, n) => { urls[n] = URL.createObjectURL(b); blobUrls.push(urls[n]); });
-          return { id: p.id, perso: safeYaml(p.perso), cartes: (safeYaml(p.actions).cartes || []), files: [...p.files.keys()], urls };
-        }),
-      });
-    }
-    decks.sort((a, b) => a.id.localeCompare(b.id));
-    if (!decks.length && !site.length && TT.LOCAL) throw new Error('Aucun deck : lance le serveur avec python3 serve.py, ou crée un deck (＋ Deck).');
+    decks = await TT.deckData.load();
+    if (!decks.length && TT.LOCAL) throw new Error('Aucun deck : lance le serveur avec python3 serve.py, ou crée un deck (＋ Deck).');
     try { const t = await fetch('config/types.yml'); if (t.ok) types = (jsyaml.load(await t.text()) || {}).types || []; } catch { /* */ }
   }
-  function safeYaml(t) { try { return jsyaml.load(t || '') || {}; } catch (e) { return { _err: e.message }; } }
 
   const params = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
   const resolverFor = (deck, pid) => {
-    const p = decks.find((d) => d.id === deck)?.persos.find((x) => x.id === pid);
-    return (name) => TT.resolveRef(name, (n) => (p?.urls ? p.urls[n] || n : `decks/${deck}/${pid}/${n}`));
+    const d = decks.find((x) => x.id === deck);
+    return persoResolver(d, d?.persos.find((x) => x.id === pid));
   };
-  const deckResolver = (d) => (name) => TT.resolveRef(name, (n) => (d.urls ? d.urls[n] || n : `decks/${d.id}/${n}`));
   // Écriture des PNG sur le disque seulement avec serve.py et pour un deck fourni ; sinon ZIP téléchargé.
   const toDisk = (d) => d.source === 'serveur';
   const editable = (d) => d.source !== 'site';
-
-  // Monte une carte réduite dans un conteneur à la bonne taille.
-  function mountCard(el, w, h, scale, fin) {
-    const holder = document.createElement('div');
-    holder.className = 'holder';
-    holder.style.width = w * scale + 'px';
-    holder.style.height = h * scale + 'px';
-    const sc = document.createElement('div');
-    sc.style.transform = `scale(${scale})`;
-    sc.appendChild(el);
-    holder.appendChild(sc);
-    queueMicrotask(() => fin(el));
-    return holder;
-  }
 
   // ---------- export PNG (écrit dans decks/<deck>/<perso>/export/ via serve.py, écrase) ----------
   const slug = (x) => String(x || 'carte').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -190,6 +153,20 @@
     $('#rng-zoom')?.addEventListener('change', (e) => { zoom = +e.target.value; localStorage.setItem('tt-deck-zoom', zoom); route(); });
   }
 
+  // Notes (notes.md) sous les cartes, avec un bouton en haut pour y aller. Rien ne s'affiche s'il n'y en a pas.
+  async function addNotes(d, p) {
+    const head = $('#view .deck-head');
+    const md = await TT.store.notes(d.id, p?.id);
+    if (!md.trim() || !head.isConnected) return;   // pas de notes, ou on a changé de page entre-temps
+    const sec = document.createElement('section');
+    sec.className = 'notes';
+    sec.innerHTML = `<h2>Notes et sources</h2>${TT.notesHtml(md)}`;
+    $('#grid').after(sec);
+    const b = Object.assign(document.createElement('button'), { textContent: '📖 Notes et sources' });
+    b.onclick = () => sec.scrollIntoView({ behavior: 'smooth' });
+    head.querySelector('.zoom').before(b);
+  }
+
   function deckView(d) {
     TT.setDeckIcons(d.info);
     const view = $('#view');
@@ -230,14 +207,13 @@
       tile.insertAdjacentHTML('beforeend', `<span class="chk ${sum.cls}" title="${esc(chk.map((c) => (c.niveau === 'erreur' ? '⛔ ' : '🛠 ') + c.msg).join('\n'))}">${sum.txt}</span>`);
       const base = p.perso.formeDe && d.persos.find((x) => x.id === p.perso.formeDe);
       tile.insertAdjacentHTML('beforeend', `<div class="meta"><b>${esc(p.perso.nom || p.id)}</b>${base ? `forme de ${esc(base.perso.nom)} · utilise ses cartes` : `${esc(p.perso.type1 || '')}${p.perso.type2 ? ' / ' + esc(p.perso.type2) : ''} · ${p.cartes.length} action(s)`}</div>
-        <div class="btns"><a class="btn" href="#${qs}">🃏 Actions</a><a class="btn" href="index.html?${qs}">✏️ Perso</a><a class="btn" href="actions.html?${qs}">✏️ Actions</a><button class="btn-exp1" title="Exporter les PNG de ce perso">🖼 Export</button>${editable(d) ? '<button class="btn-copy1" title="Copier ce perso avec ses cartes action et ses images, sous un autre nom">⧉ Copier</button>' : ''}</div>`);
+        <div class="btns"><a class="btn" href="#${qs}">🃏 Actions</a><a class="btn" href="perso.html?${qs}">✏️ Perso</a><a class="btn" href="actions.html?${qs}">✏️ Actions</a><button class="btn-exp1" title="Exporter les PNG de ce perso">🖼 Export</button>${editable(d) ? '<button class="btn-copy1" title="Copier ce perso avec ses cartes action et ses images, sous un autre nom">⧉ Copier</button>' : ''}</div>`);
       tile.querySelector('.btn-exp1').addEventListener('click', () => exportPersos(d, [p]));
       tile.querySelector('.btn-copy1')?.addEventListener('click', () => copyPerso(d, p));
       grid.appendChild(tile);
     });
-    grid.insertAdjacentHTML('beforeend', `<a class="new-tile" href="index.html?deck=${enc(d.id)}&nouveau=1"
+    grid.insertAdjacentHTML('beforeend', `<a class="new-tile" href="perso.html?deck=${enc(d.id)}&nouveau=1"
       style="width:${TT.CARD.W * s}px;height:${TT.CARD.H * s}px">＋<br>Nouveau perso</a>`);
-    $('#lnk-editor').href = `index.html?deck=${enc(d.id)}`;
   }
 
   function persoView(d, p) {
@@ -252,8 +228,7 @@
       return `<span>${TT.gameIcon(ty.icone, ctx)} ${esc(ty.label)} × ${n}</span>`;
     }).join('');
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
-    view.innerHTML = `<a class="back" href="#deck=${enc(d.id)}">← ${esc(d.info.nom || d.id)}</a>
-      <div class="perso-view"><div class="side" id="side"></div>
+    view.innerHTML = `<div class="perso-view"><div class="side" id="side"></div>
       <div><div class="deck-head"><h2>${esc(p.perso.nom || p.id)}</h2><p>${p.cartes.length} carte(s) différentes · ${total} au total</p>${zoomCtl()}</div>
         ${exportCtl('Exporter tout le perso', 'ZIP du perso', d)}
         <div class="profile-chips">${chips}</div>
@@ -281,7 +256,7 @@
       }
       side.appendChild(ex);
     }
-    side.insertAdjacentHTML('beforeend', `<div class="btns tile"><div class="btns"><a class="btn" href="index.html?${qs}">✏️ Carte perso</a><a class="btn" href="actions.html?${qs}">✏️ Actions</a><a class="btn" target="_blank" rel="noopener" title="Chercher une image sur Pinterest" href="${TT.imageSearchUrl([d.info.nom, p.perso.nom])}">🔎 Pinterest</a></div></div>`);
+    side.insertAdjacentHTML('beforeend', `<div class="btns tile"><div class="btns"><a class="btn" href="perso.html?${qs}">✏️ Carte perso</a><a class="btn" href="actions.html?${qs}">✏️ Actions</a><a class="btn" target="_blank" rel="noopener" title="Chercher une image sur Pinterest" href="${TT.imageSearchUrl([d.info.nom, p.perso.nom])}">🔎 Pinterest</a></div></div>`);
     const grid = $('#grid');
     if (!p.cartes.length) grid.innerHTML = `<div class="empty">Pas encore de carte action. <a href="actions.html?${qs}">Les créer →</a></div>`;
     p.cartes.forEach((c, i) => {
@@ -294,7 +269,6 @@
       tile.insertAdjacentHTML('beforeend', `<div class="btns"><a class="btn" href="actions.html?${qs}&carte=${i}">✏️ Modifier</a><a class="btn" target="_blank" rel="noopener" title="Chercher une image sur Pinterest" href="${TT.imageSearchUrl([d.info.nom, p.perso.nom, c.titre])}">🔎 Pinterest</a></div>`);
       grid.appendChild(tile);
     });
-    $('#lnk-editor').href = `index.html?${qs}`;
   }
 
   // ---------- Mes decks ----------
@@ -336,20 +310,20 @@
       await load(); route();
     } catch (er) { alert(er.message); }
   }
-  $('#btn-newdeck').addEventListener('click', async () => {
-    const nom = prompt('Nom du nouveau deck (gardé dans ce navigateur) :');
-    if (!nom) return;
-    try { const id = await TT.store.createNavDeck(nom); await load(); location.hash = `deck=${enc(id)}`; route(); } catch (er) { alert(er.message); }
-  });
+  const show = async (id) => { if (id) { await load(); location.hash = `deck=${enc(id)}`; route(); } };
+  $('#btn-newdeck').addEventListener('click', async () => show(await TT.deckData.create()));
   $('#btn-import').addEventListener('click', () => $('#inp-import').click());
-  $('#inp-import').addEventListener('change', async (e) => {
-    const f = e.target.files[0]; e.target.value = '';
-    if (!f) return;
-    try {
-      const id = await TT.store.importNavDeck(await TT.zip.read(f), f.name.replace(/\.zip$/i, ''));
-      if (id) { await load(); location.hash = `deck=${enc(id)}`; route(); }
-    } catch (er) { alert('Import impossible : ' + er.message); }
-  });
+  $('#inp-import').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; show(await TT.deckData.importZip(f)); });
+
+  // Menu et bouton retour : gardent le deck (et le perso) en cours.
+  function setLinks(d, p) {
+    const qs = `deck=${enc(d.id)}${p ? `&perso=${enc(p.id)}` : ''}`;
+    $('#lnk-deck').href = `deck.html#deck=${enc(d.id)}`;
+    $('#lnk-perso').href = `perso.html?${qs}`;
+    $('#lnk-actions').href = `actions.html?${qs}`;
+    $('#lnk-back').href = p ? `#deck=${enc(d.id)}` : 'index.html';
+    $('#lnk-back').textContent = `← ${p ? d.info.nom || d.id : 'Accueil'}`;
+  }
 
   function route() {
     const q = params();
@@ -358,7 +332,9 @@
     localStorage.setItem('tt-deck', d.id);
     renderTabs(d.id);
     const p = q.perso && d.persos.find((x) => x.id === q.perso);
+    setLinks(d, p);
     if (p) persoView(d, p); else deckView(d);
+    addNotes(d, p);
     window.scrollTo(0, 0);
   }
 

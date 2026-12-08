@@ -11,14 +11,13 @@
   <link rel="stylesheet" href="css/extras.css">
   <link rel="stylesheet" href="css/editor.css">
   <link rel="stylesheet" href="css/actions-editor.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-page="actions">
+  <script src="js/nav.js"></script>
   <header class="topbar">
-    <h1>TagTeam <span>Cartes action</span></h1>
+    <a class="btn lnk-back" id="lnk-back" href="deck.html">← Decks</a>
     <div class="group">
-      <a id="lnk-deck" class="btn" href="deck.html">🗂 Deck</a>
-      <a id="lnk-perso" class="btn" href="index.html">← Carte perso</a>
-      <a class="btn" href="aide.html#actions" target="_blank">❓ Aide</a>
       <button id="btn-root" title="Choisir le dossier decks/ du projet">📁 Dossier decks</button>
       <select id="sel-deck" title="Deck (univers)"><option value="">— deck —</option></select>
       <select id="sel-perso" title="Perso dont on édite les actions"><option value="">— aucun dossier —</option></select>
@@ -79,7 +78,7 @@
   <script src="js/action-renderer.js"></script>
   <script src="js/export.js"></script>
   <script src="js/zip.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/action-editor.js"></script>
+  <script src="js/storage.js?v=2"></script>
+  <script src="js/action-editor.js?v=2"></script>
 </body>
 </html>

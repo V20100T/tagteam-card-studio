@@ -1,0 +1,55 @@
+/* Menu, pied de page et adaptation tablette / mobile, communs à toutes les pages. */
+:root { --nav-h: 48px; }
+.site-nav {
+  position: sticky; top: 0; z-index: 20; flex: none; height: var(--nav-h); box-sizing: border-box; padding: 0 14px;
+  display: flex; align-items: stretch; gap: 2px; background: #0c0c11; border-bottom: 1px solid #33333f;
+  font: 500 14px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.site-nav a { display: flex; align-items: center; gap: 7px; padding: 0 12px; color: #b9b9c8; text-decoration: none; white-space: nowrap; box-shadow: none; }
+.site-nav a:hover { color: #fff; background: #1c1c25; }
+.site-nav a:focus-visible { outline: 2px solid #a99cff; outline-offset: -3px; }
+.site-nav a[aria-current] { color: #fff; box-shadow: inset 0 -3px #7c6cf0; }
+.site-nav i { font-style: normal; }
+.site-nav .brand { padding-left: 0; margin-right: 10px; color: #fff; font-weight: 700; font-size: 16px; gap: 5px; }
+.site-nav .brand:hover { background: none; }
+.site-nav .brand span { color: #a99cff; font-weight: 400; }
+.site-nav .repo { margin-left: auto; }
+
+.site-foot { border-top: 1px solid #33333f; padding: 24px 26px 32px; color: #9a9aab; font: 14px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; }
+.site-foot p { margin: 0 auto 8px; max-width: 70ch; color: inherit; }
+.site-foot a { color: #a99cff; margin: 0 6px; }
+.site-foot p:first-child a { margin: 0; }
+
+/* Retour : toujours le premier bouton à gauche, sous le menu */
+.topbar .lnk-back { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .site-nav .brand { display: none; }
+  /* éditeurs : aperçu en haut, puis formulaire, puis YAML ; la page défile */
+  body:is([data-page=perso], [data-page=actions]) { height: auto; min-height: 100%; }
+  .topbar { gap: 8px; }
+  .topbar .group { flex-wrap: wrap; }
+  .topbar .status { margin-left: 0; max-width: none; }
+  .topbar .status:empty { display: none; }
+  .layout, .layout.actions-layout { display: flex; flex-direction: column; }
+  .layout > .panel { border: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .layout > .stage { order: -1; height: 62vh; }
+  .layout .card-list { max-height: 230px; }
+  .yaml-panel #yaml { flex: none; height: 320px; }
+}
+@media (max-width: 1000px) and (pointer: coarse) {
+  .stage-tools span { display: none; }
+  .stage-tools { justify-content: flex-end; }
+  /* le doigt déplace l'illustration ; la page défile en dehors de la carte */
+  .card-holder { touch-action: none; }
+  /* sous 16 px, iOS zoome quand on touche un champ */
+  .panel :is(input, select, textarea), .panel #yaml, .panel #f-texte { font-size: 16px; }
+}
+@media (max-width: 720px) {
+  :root { --nav-h: 56px; }
+  .site-nav { padding: 0; gap: 0; }
+  .site-nav .repo { display: none; }
+  .site-nav .item { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 5px; padding: 0 2px; font-size: 11px; line-height: 1.05; text-align: center; }
+  .site-nav .item span { white-space: normal; }
+  .site-nav i { font-size: 17px; }
+}

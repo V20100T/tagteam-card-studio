@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="css/action-card.css">
   <link rel="stylesheet" href="css/extras.css">
   <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/site.css">
   <style>
     body { overflow: auto; height: auto; min-height: 100%; }
-    .topbar { position: sticky; top: 0; z-index: 10; }
+    .topbar { position: sticky; top: var(--nav-h); z-index: 10; }
+    .topbar .tabs { flex: 1 1 300px; }
     .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
     .tabs a { padding: 5px 12px; border-radius: 16px; background: #24242e; color: var(--mut); text-decoration: none; border: 1px solid var(--line); }
     .tabs a.on { background: var(--acc); color: #fff; border-color: var(--acc); }
@@ -36,12 +38,11 @@
       color: var(--mut); text-decoration: none; font-size: 15px; text-align: center; }
     .new-tile:hover { border-color: var(--acc); color: #fff; }
     .perso-view { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: start; }
-    .perso-view .side { position: sticky; top: 70px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .perso-view .side { position: sticky; top: calc(var(--nav-h) + 70px); display: flex; flex-direction: column; gap: 10px; align-items: center; }
     .profile-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
     .profile-chips > span { background: #24242e; border-radius: 12px; padding: 2px 10px 2px 4px; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
     .profile-chips .gi { width: 20px; height: 20px; display: inline-flex; }
     .profile-chips .gi svg { width: 100%; height: 100%; }
-    .back { display: inline-block; margin-bottom: 14px; background: #2c2c38; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: #fff; text-decoration: none; }
     .empty { color: var(--mut); padding: 40px 0; }
     .chk { font-size: 12px; padding: 2px 8px; border-radius: 10px; cursor: help; }
     .chk.ok { background: #1d3a24; color: #8be09a; } .chk.todo { background: #3a321d; color: #f0cf7a; } .chk.err { background: #3d1c1c; color: #ff9a9a; }
@@ -56,20 +57,38 @@
     .extras { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; margin: 10px 0 4px; }
     .extras figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .extras figcaption { font-size: 12px; color: var(--mut); }
+    .notes { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 75ch; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; scroll-margin-top: calc(var(--nav-h) + 60px); }
+    .notes :is(h2, h3, h4, h5) { color: #fff; line-height: 1.25; margin: 1.5em 0 .4em; }
+    .notes h2 { font-size: 22px; margin-top: 0; } .notes h3 { font-size: 19px; } .notes h4 { font-size: 16px; } .notes h5 { font-size: 15px; }
+    .notes a { color: #a99cff; } .notes li { margin: 4px 0; }
+    .notes blockquote { margin: 10px 0; padding: 4px 14px; background: var(--panel); border-radius: 6px; color: #c8c8d4; }
+    .notes code { background: #2a2a35; padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 1000px) {
+      .topbar { position: static; }
+      .perso-view { grid-template-columns: minmax(0, 1fr); }
+      .perso-view .side { position: static; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 16px 16px 40px; }
+      .topbar .tabs { order: 1; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .topbar .tabs a { flex: none; padding: 8px 14px; }
+      .grid { justify-content: center; }
+      .deck-head .zoom { margin-left: 0; }
+      .tile .btns :is(a, button) { padding: 8px 10px; }
+    }
     #offscreen { position: fixed; left: -5000px; top: 0; pointer-events: none; }
   </style>
 </head>
-<body>
+<body data-page="decks">
+  <script src="js/nav.js"></script>
   <header class="topbar">
-    <h1>TagTeam <span>Decks</span></h1>
+    <a class="btn lnk-back" id="lnk-back" href="index.html">← Accueil</a>
     <nav class="tabs" id="tabs"></nav>
     <div class="group" style="margin-left:auto">
       <button id="btn-newdeck" title="Créer un deck vide dans Mes decks (gardé dans ce navigateur)">＋ Deck</button>
       <button id="btn-import" title="Importer un deck sauvegardé en ZIP dans Mes decks">📥 Importer</button>
       <input type="file" id="inp-import" accept=".zip,application/zip" hidden>
       <button id="btn-reload" title="Relire les fichiers">↻</button>
-      <a class="btn" id="lnk-editor" href="index.html">✏️ Éditeur perso</a>
-      <a class="btn" href="aide.html" target="_blank">❓ Aide</a>
     </div>
   </header>
   <div class="wrap" id="view"></div>
@@ -86,7 +105,9 @@
   <script src="js/export.js"></script>
   <script src="js/checks.js"></script>
   <script src="js/zip.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/deck-viewer.js"></script>
+  <script src="js/storage.js?v=2"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/deck-data.js"></script>
+  <script src="js/deck-viewer.js?v=2"></script>
 </body>
 </html>

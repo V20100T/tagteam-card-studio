@@ -1,0 +1,61 @@
+/* Accueil. Les textes utilisent Pico CSS (classe .pico) ; les cartes restent hors de .pico pour ne pas être restylées. */
+[data-theme=dark], .pico {
+  --pico-background-color: transparent; --pico-color: #d6d6e0; --pico-muted-color: #a2a2b3;
+  --pico-h1-color: #fff; --pico-h2-color: #fff; --pico-h3-color: #fff;
+  --pico-primary: #a99cff; --pico-primary-hover: #c9c0ff; --pico-primary-underline: #a99cff80;
+  --pico-primary-background: #6a59e6; --pico-primary-border: #6a59e6; --pico-primary-hover-background: #7c6cf0; --pico-primary-hover-border: #7c6cf0;
+  --pico-primary-focus: #a99cff80; --pico-primary-inverse: #fff;
+}
+html { background: #16161c; scroll-padding-top: calc(var(--nav-h) + 12px); }
+body { margin: 0; color: #e8e8ef; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: clip; }
+.wide { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.wide h1, .wide h2 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.wide h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 0 0 18px; }
+.wide h2 { font-size: 2.2rem; margin: 0 0 14px; }
+.band { padding: 56px 0; }
+.band.alt { background: #1f1f27; }
+.band p, .band li { max-width: 65ch; }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 48px 0 56px; }
+.hero .lead { font-size: 1.15rem; max-width: 48ch; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pico .cta :is(a, button) { width: auto; margin: 0; }
+
+.holder { position: relative; flex: none; }
+.holder > div { position: absolute; top: 0; left: 0; transform-origin: top left; }
+.holder .tt-card, .holder .ta-card, .holder .ts-card { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+.hero-cards { display: flex; justify-content: center; align-items: center; min-height: 470px; }
+.hero-cards .holder:nth-child(1) { transform: rotate(-7deg); margin-right: -46px; }
+.hero-cards .holder:nth-child(2) { z-index: 1; }
+.hero-cards .holder:nth-child(3) { transform: rotate(7deg); margin-left: -46px; }
+
+.decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; margin-top: 24px; }
+.deck { display: flex; flex-direction: column; border-radius: 14px; background: #16161c; border: 1px solid #33333f; color: inherit; text-decoration: none; overflow: hidden; }
+.deck:hover, .deck:focus-visible { border-color: #a99cff; outline: none; }
+.deck .fan { height: 226px; display: flex; justify-content: center; align-items: center; padding-top: 10px; }
+.deck .fan .holder { margin: 0 -14px; transition: transform .18s; }
+.deck .fan .holder:nth-child(1):not(:only-child) { transform: rotate(-6deg); }
+.deck .fan .holder:nth-child(2) { z-index: 1; }
+.deck .fan .holder:nth-child(3) { transform: rotate(6deg); }
+.deck:hover .fan .holder:nth-child(2) { transform: translateY(-6px); }
+.deck .txt { padding: 12px 18px 18px; }
+.deck b { display: block; font-size: 1.15rem; color: #fff; }
+.deck small { color: #a99cff; font-size: .88rem; }
+.deck p { margin: 6px 0 0; color: #a2a2b3; font-size: .95rem; line-height: 1.45; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+.split > * { min-width: 0; }
+.prompt { margin: 0 0 24px; }
+.prompt blockquote { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt button { width: auto; margin: 0; }
+.help { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 6px 32px; padding: 0; margin: 20px 0 0; }
+.pico .help li { list-style: none; margin: 0; padding: 8px 0; color: var(--pico-muted-color); }
+.help a { display: block; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .hero, .split { grid-template-columns: 1fr; }
+  .hero { padding: 30px 0 40px; gap: 20px; }
+  .hero-cards { min-height: 360px; }
+  .band { padding: 40px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .deck .fan .holder { transition: none; } }

@@ -1,74 +1,123 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Anciens liens : l'éditeur de carte perso était ici (index.html?deck=…&perso=…), il est maintenant dans perso.html.
+    if (/[?&](deck|perso|nouveau|vue)=/.test(location.search)) location.replace('perso.html' + location.search);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atelier gratuit pour créer et imprimer ses propres persos et cartes action pour le jeu Tag Team. Projet de fan, non officiel.">
   <title>TagTeam Card Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="vendor/pico.conditional.css">
   <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/action-card.css">
   <link rel="stylesheet" href="css/extras.css">
-  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-  <header class="topbar">
-    <h1>TagTeam <span>Card Generator</span></h1>
-    <div class="group">
-      <button id="btn-root" title="Choisir le dossier decks/ du projet">📁 Dossier decks</button>
-      <select id="sel-deck" title="Deck (univers)"><option value="">— deck —</option></select>
-      <select id="sel-perso" title="Ouvrir un perso du dossier"><option value="">— aucun dossier —</option></select>
-      <button id="btn-new">＋ Nouveau</button>
-      <button id="btn-copy" title="Copier ce perso avec ses cartes action et ses images, sous un autre nom">⧉ Copier</button>
-    </div>
-    <div class="group">
-      <label class="folder">Dossier&nbsp;: <input id="inp-id" size="16" spellcheck="false"></label>
-      <button id="btn-save" class="primary">💾 Enregistrer</button>
-    </div>
-    <div class="group">
-      <select id="sel-dpi" title="Résolution d'export"><option value="300">300 dpi</option><option value="600">600 dpi</option></select>
-      <label title="Coins arrondis transparents"><input type="checkbox" id="chk-round" checked> coins arrondis</label>
-      <button id="btn-png">🖼 Exporter PNG</button>
-    </div>
-    <div class="group">
-      <a id="lnk-deck" class="btn" href="deck.html">🗂 Deck</a>
-      <a id="lnk-actions" class="btn" href="actions.html" title="Ouvre les cartes action de ce perso (enregistre d'abord !)">🃏 Cartes action →</a>
-      <a class="btn" href="aide.html" target="_blank">❓ Aide</a>
-    </div>
-    <div id="status" class="status"></div>
-  </header>
-
-  <main class="layout">
-    <aside class="panel" id="form"></aside>
-
-    <section class="stage" id="stage">
-      <div class="stage-tools">
-        <span>Glisser : déplacer l'illustration · Molette : zoom · Maj + molette : rotation · Ctrl+V / déposer : importer une image</span>
-        <label>Aperçu <input type="range" id="rng-view" min="25" max="100" value="55">
-        </label>
+<body data-page="accueil">
+<script src="js/nav.js"></script>
+<main>
+  <div class="wide hero">
+    <div class="pico">
+      <h1>Crée tes propres persos pour Tag Team</h1>
+      <p class="lead">Invente des combattants, écris leurs cartes action, imprime-les et joue. C'est gratuit et tout se passe dans ton navigateur : pas de compte, rien à installer.</p>
+      <div class="cta">
+        <a role="button" href="#decks">Voir les decks</a>
+        <button type="button" class="secondary" id="btn-newdeck">＋ Créer un deck</button>
+        <button type="button" class="secondary" id="btn-import">📥 Importer un ZIP</button>
+        <input type="file" id="inp-import" accept=".zip,application/zip" hidden>
       </div>
-      <div class="stage-scroll"><div class="card-holder" id="holder"></div></div>
-    </section>
+    </div>
+    <div class="hero-cards" id="hero-cards" aria-hidden="true"></div>
+  </div>
 
-    <aside class="panel yaml-panel">
-      <div class="yaml-head">
-        <strong>perso.yml</strong>
-        <span id="yaml-state"></span>
+  <section class="band alt" id="decks">
+    <div class="wide">
+      <div class="pico">
+        <h2>Les decks</h2>
+        <p>Ouvre un deck pour voir ses persos et leurs cartes, l'exporter en PNG ou le copier pour en faire ta version. Ceux que tu crées ou importes s'ajoutent ici avec une ★ et restent dans ton navigateur.</p>
       </div>
-      <textarea id="yaml" spellcheck="false"></textarea>
-    </aside>
-  </main>
+      <div class="decks" id="deck-list"></div>
+    </div>
+  </section>
 
-  <input type="file" id="file-any" accept="image/*" hidden>
+  <section class="band" id="principe">
+    <div class="wide split pico">
+      <div>
+        <h2>Comment ça marche</h2>
+        <ol>
+          <li><strong>La carte perso.</strong> Choisis un thème, une illustration, des points de vie, une puissance et un pouvoir.</li>
+          <li><strong>Les cartes action.</strong> Une dizaine par perso. Elles reprennent ses couleurs, sa police et son logo.</li>
+          <li><strong>L'impression.</strong> Exporte les PNG en 300 ou 600 dpi, découpe et glisse le tout dans des pochettes.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Merci aux créateurs du jeu</h2>
+        <p>Bravo et merci à <strong>Gricha German</strong> et <strong>Corentin Lebrat</strong>, les auteurs de Tag Team, à <strong>Xavier « Naïade » Gueniffey Durin</strong> pour les illustrations et au <strong>Scorpion Masqué</strong> pour l'édition. C'est leur jeu qui a donné envie de faire cet atelier.</p>
+        <p>Il faut le vrai jeu pour jouer : <a href="https://www.scorpionmasque.com/fr/tag-team" target="_blank" rel="noopener">découvre-le sur le site officiel</a>. Ce site est un projet de fan, sans lien avec eux.</p>
+      </div>
+    </div>
+  </section>
 
-  <script src="vendor/js-yaml.min.js"></script>
-  <script src="vendor/html-to-image.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/game-icons.js"></script>
-  <script src="js/themes.js"></script>
-  <script src="js/renderer.js"></script>
-  <script src="js/export.js"></script>
-  <script src="js/zip.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/editor.js"></script>
+  <section class="band alt" id="ia">
+    <div class="wide split pico">
+      <div>
+        <h2>Fais écrire ton deck par ton IA</h2>
+        <p>Ce projet est 100 % vibe codé : le code a été écrit par une IA, à coups de demandes en français. Tu peux continuer de la même façon.</p>
+        <ol>
+          <li><a href="https://github.com/V20100T/tagteam-card-studio/fork" target="_blank" rel="noopener">Forke le projet sur GitHub</a> et récupère-le sur ton PC.</li>
+          <li>Ouvre le dossier avec ton IA (Claude Code, Codex, Cursor…) et demande-lui un deck.</li>
+          <li>Lance <code>python3 serve.py</code>, ouvre <code>http://localhost:8642</code>, puis retouche et exporte tes cartes.</li>
+        </ol>
+        <p>Tu peux aussi lui demander de modifier le site. Le mode d'emploi des IA est dans <a href="https://github.com/V20100T/tagteam-card-studio/blob/main/GUIDE-IA.md" target="_blank" rel="noopener">GUIDE-IA.md</a>.</p>
+      </div>
+      <div>
+        <div class="prompt">
+          <h3>Avec un fork</h3>
+          <blockquote>Lis GUIDE-IA.md, puis crée dans decks-perso/ un deck « Brigade de cuisine » de 6 persos, avec une mécanique propre à chacun et des cartes drôles.</blockquote>
+          <button type="button" class="secondary" data-copy>Copier la demande</button>
+        </div>
+        <div class="prompt">
+          <h3>Sans GitHub, avec une IA qui sait créer des fichiers</h3>
+          <blockquote>Lis https://raw.githubusercontent.com/V20100T/tagteam-card-studio/main/GUIDE-IA.md, puis crée un deck « Brigade de cuisine » de 6 persos. Donne-moi un ZIP qui contient un seul dossier, celui du deck, avec deck.yml dedans.</blockquote>
+          <button type="button" class="secondary" data-copy>Copier la demande</button>
+          <p><small>Importe ensuite le ZIP avec le bouton 📥 en haut de cette page.</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="liens">
+    <div class="wide pico">
+      <h2>Besoin d'aide ?</h2>
+      <ul class="help">
+        <li><a href="aide.html#jeu">Les règles en bref</a>Un round, un tour, la fin de partie</li>
+        <li><a href="aide.html#conception">Écrire de bonnes cartes</a>Ce qui marche et ce qui casse le jeu</li>
+        <li><a href="aide.html#perso">La carte perso</a>Anatomie et réglages de l'éditeur</li>
+        <li><a href="aide.html#actions">Les cartes action</a>Lignes d'icônes, texte et exemples</li>
+        <li><a href="aide.html#icones">Icônes</a>Tous les codes à utiliser</li>
+        <li><a href="aide.html#themes">Thèmes</a>Les 20 palettes et leurs polices</li>
+        <li><a href="aide.html#mesdecks">Mes decks</a>Sauvegarder, importer, partager</li>
+        <li><a href="aide.html#faq">FAQ</a>Quand quelque chose coince</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/js-yaml.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/game-icons.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/action-renderer.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/storage.js?v=2"></script>
+<script src="js/deck-data.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="css/card.css">
   <link rel="stylesheet" href="css/action-card.css">
   <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/site.css">
   <style>
     :root { --bg: #16161c; --panel: #1f1f27; --line: #33333f; --tx: #e2e2ea; --mut: #9a9aab; --acc: #7c6cf0; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    header { position: sticky; top: 0; z-index: 5; background: #111117; border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    header h1 { font-size: 17px; margin: 0; } header h1 span { color: var(--acc); font-weight: 400; }
+    html { scroll-padding-top: calc(var(--nav-h) + 60px); }
+    header { position: sticky; top: var(--nav-h); z-index: 5; background: #111117; border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     header nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
-    header .apps { margin-left: auto; display: flex; gap: 8px; }
     a { color: #a99cff; } header nav a { color: var(--mut); text-decoration: none; } header nav a:hover { color: #fff; }
     .btn { background: #2c2c38; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; color: #fff; text-decoration: none; font-size: 13px; }
     .btn.primary { background: var(--acc); border-color: var(--acc); }
@@ -55,17 +55,25 @@
     .ex td:first-child { width: 46%; }
     .callout { background: #241f3a; border: 1px solid #4a3f8a; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
     .callout.warn { background: #3a2a1a; border-color: #8a5a2a; }
+    pre { overflow-x: auto; }
+    @media (max-width: 820px) {
+      header { padding: 10px 16px; }
+      header nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 20px; line-height: 2; }
+      main { padding: 4px 16px 40px; }
+      .two { grid-template-columns: minmax(0, 1fr); }
+      section { overflow-wrap: anywhere; }
+      .ex { display: block; overflow-x: auto; }
+    }
   </style>
 </head>
-<body>
+<body data-page="aide">
+<script src="js/nav.js"></script>
 <header>
-  <h1>TagTeam <span>Card Generator — Aide</span></h1>
-  <nav>
+  <nav aria-label="Sommaire de l'aide">
     <a href="#projet">Le projet</a><a href="#jeu">Le jeu</a><a href="#conception">Écrire des cartes</a><a href="#demarrer">Démarrer</a><a href="#extras">Sélection, dos, jetons</a><a href="#mesdecks">Mes decks</a><a href="#perso">Carte perso</a>
     <a href="#actions">Cartes action</a><a href="#icones">Icônes</a><a href="#themes">Thèmes</a>
     <a href="#ia">Avec l'IA</a><a href="#faq">FAQ</a>
   </nav>
-  <div class="apps"><a class="btn primary" href="deck.html">Decks</a><a class="btn" href="index.html">Éditeur perso</a><a class="btn" href="actions.html">Cartes action</a></div>
 </header>
 
 <main>
@@ -108,7 +116,7 @@
 
   <section id="jeu">
   <h2>Le jeu Tag Team</h2>
-  <div class="callout">🎉 <b>Bravo et merci au Scorpion Masqué</b> pour <b>Tag Team</b>, un jeu génial qui a donné envie de créer cet atelier !
+  <div class="callout">🎉 <b>Bravo et merci</b> à Gricha German et Corentin Lebrat (auteurs), à Naïade (illustrations) et au Scorpion Masqué (éditeur) pour <b>Tag Team</b>, un jeu génial qui a donné envie de créer cet atelier !
     Tout est sur le <a href="https://www.scorpionmasque.com/fr/tag-team" target="_blank" rel="noopener">site officiel</a> (livret de règles, guide des combattants, vidéos).
     Achetez le jeu : cet outil sert seulement à jouer avec vos propres persos, en usage personnel.</div>
   <p class="mut">Résumé à notre façon, pour écrire des cartes cohérentes. La référence reste le livret officiel.</p>
@@ -168,7 +176,7 @@
   <h3>Le cycle de travail</h3>
   <ol class="steps">
     <li><b>Carte perso</b> : thème, nom, PV, pouvoir, icônes, illustration. Puis <b>💾 Enregistrer</b>.</li>
-    <li><b>🃏 Cartes action →</b> : créer les cartes du perso. Puis <b>💾 Enregistrer actions.yml</b>.</li>
+    <li><b>🃏 Cartes action</b> (menu du haut) : créer les cartes du perso. Puis <b>💾 Enregistrer actions.yml</b>.</li>
     <li>Valider les cartes à l'écran.</li>
     <li><b>🖼 Exporter</b> : les PNG arrivent dans <code>decks/&lt;deck&gt;/&lt;perso&gt;/export/</code>.</li>
     <li>Impression, plus tard, à partir de ces PNG.</li>
@@ -181,6 +189,7 @@
 │  └─ brakka/               un perso
 │     ├─ perso.yml          la carte perso (thème, PV, pouvoir, icônes…)
 │     ├─ actions.yml        les cartes action
+│     ├─ notes.md           notes et sources (facultatif)
 │     ├─ fond.png           illustration de la carte perso
 │     ├─ icone-xxx.png      icônes importées
 │     ├─ actions/           illustrations des cartes action
@@ -188,6 +197,7 @@
 ├─ dbz/   naruto/   one-piece/   jujutsu-kaisen/   shangri-la-frontier/</pre>
   <h3>La visionneuse des decks</h3>
   <p>Chaque perso y porte un badge de <b>cohérence</b> : ✅ complet, 🛠 choses à faire (illustrations manquantes, pas de carte principale…) ou ⛔ erreurs (icône inconnue, fichier introuvable…). Le détail s'affiche en survolant le badge ou en ouvrant le perso. Chaque carte a un bouton <b>🔎 Pinterest</b> qui lance une recherche d'images (deck + perso + carte). Sur l'image choisie : clic droit, « Copier l'adresse de l'image » (version <code>originals/</code>), puis 🌐 dans l'éditeur.</p>
+  <p><b>Notes et sources</b> : ajoute un fichier <code>notes.md</code> dans le dossier d'un deck ou d'un perso pour garder ce qui ne tient pas sur les cartes (épisode d'une transformation, vrais faits, liens…). Il s'affiche sous les cartes. Markdown simple : titres, listes, gras et liens.</p>
   <p>Un deck peut déclarer ses <b>icônes communes</b> dans <code>deck.yml</code> (par exemple <code>ki</code> ou <code>senzu</code> pour DBZ) : tous ses persos peuvent les utiliser.</p>
   <p><a href="deck.html">deck.html</a> montre un onglet par deck avec toutes les cartes perso. Un clic sur un perso affiche ses cartes action.
     Les boutons ✏️ ouvrent l'éditeur au bon endroit, et ↻ relit les fichiers après un enregistrement.</p>
@@ -285,7 +295,7 @@
   <h2>Faire créer un deck par une IA</h2>
   <p>Le format YAML est pensé pour qu'une IA écrive des decks complets. Deux fichiers lui servent de mode d'emploi :</p>
   <ul>
-    <li><a href="GUIDE-IA.md" target="_blank"><code>GUIDE-IA.md</code></a> : guide <b>autonome</b>, à donner à n'importe quelle IA (règles du jeu, règles d'écriture des cartes, format des fichiers, équilibrage, images, vérification) ;</li>
+    <li><a href="https://github.com/V20100T/tagteam-card-studio/blob/main/GUIDE-IA.md" target="_blank"><code>GUIDE-IA.md</code></a> : guide <b>autonome</b>, à donner à n'importe quelle IA (règles du jeu, règles d'écriture des cartes, format des fichiers, équilibrage, images, vérification) ;</li>
     <li><code>CLAUDE.md</code> : les consignes du projet pour Claude Code, et <code>SPECS.md</code> : la référence complète des champs.</li>
   </ul>
   <ol class="steps">

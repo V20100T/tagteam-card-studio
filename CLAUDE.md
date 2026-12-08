@@ -12,9 +12,14 @@ Guide autonome pour n'importe quelle IA qui crée un deck : **[GUIDE-IA.md](GUID
 ## Arborescence
 ```
 serve.py                serveur local (port 8642) + /proxy?url= pour les images du web
-index.html              éditeur carte perso      → js/editor.js
+index.html              accueil (decks, présentation, IA, remerciements) → js/home.js, css/home.css, Pico CSS (vendor/)
+perso.html              éditeur carte perso      → js/editor.js
 actions.html            éditeur cartes action    → js/action-editor.js
 aide.html               aide humaine
+js/nav.js               menu et pied de page communs (à modifier ici, pas dans les pages)
+css/site.css            style du menu + adaptation tablette / mobile
+js/deck-data.js         lecture de tous les decks, création et import (accueil + visionneuse)
+js/notes.js             notes.md → HTML (Markdown simple, HTML échappé)
 js/renderer.js          rendu carte perso (TT.renderCard, TT.CARD = 800×1540 px = 80×154 mm)
 js/action-renderer.js   rendu carte action (TT.renderAction, TT.ACTION = 630×880 px = 63×88 mm)
 js/game-icons.js        icônes de jeu + grammaire des lignes + texte enrichi
@@ -31,6 +36,7 @@ decks-perso/                        decks personnels, même structure (ignoré p
 decks/<deck>/deck.yml               un deck = un univers (nom, description, thème proposé)
 decks/<deck>/<id>/perso.yml         un perso
 decks/<deck>/<id>/actions.yml       ses cartes action
+decks/<deck>/notes.md, <id>/notes.md   notes et sources, facultatif (épisodes, vrais faits, liens), voir GUIDE-IA.md § 6
 decks/<deck>/<id>/*.png             images du perso (fond, logo, icônes) ; actions/*.png = illustrations des actions
 decks/<deck>/<id>/export/           PNG exportés par l'utilisateur (ne pas écrire dedans ; versionnés dans git)
 ```
@@ -42,6 +48,7 @@ decks/<deck>/<id>/export/           PNG exportés par l'utilisateur (ne pas écr
 - Copier : un perso (⧉ dans l'éditeur ou la visionneuse, avec cartes action et images), une carte (⧉ dans l'éditeur d'actions), un deck fourni → « Mes decks ».
 
 ## Règles
+- **Pico CSS seulement sur l'accueil**, dans des blocs `.pico` ; jamais de carte dans un bloc `.pico` (il restylerait ses images et textes). Le menu reste visible en entier, sans rien à déplier, et le bouton retour `#lnk-back` est toujours le premier à gauche.
 - **Jamais d'image dans un YAML**, ni en base64 : seulement des chemins relatifs au dossier du perso, **ou une URL `https://…`** (affichée et exportée via le proxy `/proxy` de `serve.py`). Une URL peut disparaître : dans l'éditeur, le bouton 🌐 télécharge l'image dans le dossier et garde l'adresse d'origine dans `fond.source`.
 - `<id>` du dossier = nom du perso en minuscules, sans accents, mots séparés par des tirets (`soeur-ombrelune`).
 - **Jamais de reprise du jeu Tag Team** : ni ses persos, ni ses noms, logos, textes ou illustrations. Les images d'exemple servent seulement de référence de mise en page.

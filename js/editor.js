@@ -65,7 +65,10 @@
     if (yaml) { $('#yaml').value = toYaml(state.perso); $('#yaml-state').textContent = ''; }
     const qs = `deck=${encodeURIComponent(TT.store.deck)}&perso=${encodeURIComponent(state.id)}`;
     $('#lnk-actions').href = `actions.html?${qs}`;
-    $('#lnk-deck').href = `deck.html#deck=${encodeURIComponent(TT.store.deck)}&perso=${encodeURIComponent(state.id)}`;
+    $('#lnk-perso').href = `perso.html?${qs}`;
+    $('#lnk-deck').href = `deck.html#deck=${encodeURIComponent(TT.store.deck)}`;
+    $('#lnk-back').href = `deck.html#${qs}`;
+    $('#lnk-back').textContent = `← ${state.perso.nom || state.id}`;
     if (form) buildForm();
     await TT.finalize(card, state.perso);
     if (tok !== renderToken) return;
@@ -79,6 +82,13 @@
   }
   let deb;
   const rerender = () => { clearTimeout(deb); deb = setTimeout(() => render(), 60); };
+
+  // Travail non enregistré : le navigateur demande confirmation avant de quitter la page.
+  let saved = null;
+  const markSaved = () => { saved = $('#yaml').value; };
+  window.addEventListener('beforeunload', (e) => {
+    if (saved !== null && ($('#yaml').value !== saved || [...state.assets.values()].some((a) => a.dirty))) { e.preventDefault(); e.returnValue = ''; }
+  });
 
   // ---------- formulaire ----------
   const ICON_OPTS = (cur, allowNone = true, opts = {}) => {
@@ -405,7 +415,9 @@
     state.id = id; state.baseUrl = '';
     state.perso = Object.assign(TT.DEFAULT_PERSO(), jsyaml.load(yaml) || {});
     $('#inp-id').value = id;
-    await render({ form: true });
+    const done = render({ form: true });
+    markSaved();
+    await done;
     status(`« ${id} » ouvert.`);
   }
 
@@ -438,6 +450,7 @@
     state.id = 'nouveau-perso'; state.baseUrl = '';
     $('#inp-id').value = state.id; $('#sel-perso').value = '';
     render({ form: true });
+    markSaved();
   });
   $('#form').addEventListener('change', (e) => {
     // nom -> dossier proposé, tant que le dossier n'a pas été choisi à la main
@@ -450,11 +463,13 @@
     try {
       if (TT.store.connected) {
         await TT.store.save(state.id, text, state.assets);
+        saved = text;
         await refreshList(state.id);
         status(`Enregistré dans ${TT.store.where(state.id)}/perso.yml`);
       } else {
         TT.store.download('perso.yml', text);
-        state.assets.forEach((a, n) => { if (a.dirty) TT.store.download(n, a.blob); });
+        state.assets.forEach((a, n) => { if (a.dirty) { TT.store.download(n, a.blob); a.dirty = false; } });
+        saved = text;
         status('Deck en lecture seule : fichiers téléchargés. Pour enregistrer, copie le deck dans « Mes decks » (page Decks) ou connecte un dossier.');
       }
     } catch (e) { status(e.message, true); }
@@ -475,6 +490,8 @@
   });
 
   // ---------- démarrage ----------
+  // petit écran : la carte tient en largeur
+  if (innerWidth <= 1000) { state.view = Math.max(0.25, Math.min(0.55, (innerWidth - 32) / TT.CARD.W)); $('#rng-view').value = state.view * 100; }
   (async () => {
     TT.loadFont(TT.UI_FONT);
     $('#inp-id').value = state.id;
@@ -503,7 +520,9 @@
         } catch (e) { status('Chargement impossible : ' + e.message, true); }
       }
     }
-    await render({ form: true });
+    const first = render({ form: true });
+    markSaved();
+    await first;
     if (q.get('nouveau')) $('#btn-new').click();
     document.body.classList.add('ready');
   })();

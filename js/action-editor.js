@@ -83,14 +83,17 @@
 
   function renderPersoInfo() {
     const p = state.perso;
-    if (!p) { $('#perso-info').innerHTML = 'Choisis un perso (dossier connecté) ou ouvre <code>actions.html?perso=&lt;id&gt;</code>.'; return; }
+    if (!p) { $('#perso-info').innerHTML = 'Choisis un perso dans la liste du haut, ou depuis la page <a class="btn" href="deck.html">🗂 Decks</a>'; return; }
     const t = TT.resolvedTheme(TT.normalize(p));
     $('#perso-info').innerHTML = `<b>${esc(p.nom)}</b><br>
       <span class="sw" style="background:${t.fond}"></span><span class="sw" style="background:${t.cartouche}"></span><span class="sw" style="background:${t.encadre}"></span>
       ${esc(t.police)} · ${esc(p.type1 || '')}${p.type2 ? ' / ' + esc(p.type2) : ''}`;
     const qs = `deck=${encodeURIComponent(TT.store.deck)}&perso=${encodeURIComponent(state.id)}`;
-    $('#lnk-perso').href = `index.html?${qs}`;
-    $('#lnk-deck').href = `deck.html#${qs}`;
+    $('#lnk-perso').href = `perso.html?${qs}`;
+    $('#lnk-actions').href = `actions.html?${qs}`;
+    $('#lnk-deck').href = `deck.html#deck=${encodeURIComponent(TT.store.deck)}`;
+    $('#lnk-back').href = `deck.html#${qs}`;
+    $('#lnk-back').textContent = `← ${p.nom || state.id}`;
   }
 
   function renderList() {
@@ -560,6 +563,8 @@
   });
 
   // ---------- démarrage ----------
+  // petit écran : la carte tient en largeur
+  if (innerWidth <= 1000) { state.view = Math.max(0.3, Math.min(0.8, (innerWidth - 32) / TT.ACTION.W)); $('#rng-view').value = state.view * 100; }
   (async () => {
     TT.loadFont(TT.UI_FONT);
     await loadTypes();

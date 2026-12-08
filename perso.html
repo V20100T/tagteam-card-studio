@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TagTeam — Carte perso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="perso">
+  <script src="js/nav.js"></script>
+  <header class="topbar">
+    <a class="btn lnk-back" id="lnk-back" href="deck.html">← Decks</a>
+    <div class="group">
+      <button id="btn-root" title="Choisir le dossier decks/ du projet">📁 Dossier decks</button>
+      <select id="sel-deck" title="Deck (univers)"><option value="">— deck —</option></select>
+      <select id="sel-perso" title="Ouvrir un perso du dossier"><option value="">— aucun dossier —</option></select>
+      <button id="btn-new">＋ Nouveau</button>
+      <button id="btn-copy" title="Copier ce perso avec ses cartes action et ses images, sous un autre nom">⧉ Copier</button>
+    </div>
+    <div class="group">
+      <label class="folder">Dossier&nbsp;: <input id="inp-id" size="16" spellcheck="false"></label>
+      <button id="btn-save" class="primary">💾 Enregistrer</button>
+    </div>
+    <div class="group">
+      <select id="sel-dpi" title="Résolution d'export"><option value="300">300 dpi</option><option value="600">600 dpi</option></select>
+      <label title="Coins arrondis transparents"><input type="checkbox" id="chk-round" checked> coins arrondis</label>
+      <button id="btn-png">🖼 Exporter PNG</button>
+    </div>
+    <div id="status" class="status"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" id="form"></aside>
+
+    <section class="stage" id="stage">
+      <div class="stage-tools">
+        <span>Glisser : déplacer l'illustration · Molette : zoom · Maj + molette : rotation · Ctrl+V / déposer : importer une image</span>
+        <label>Aperçu <input type="range" id="rng-view" min="25" max="100" value="55">
+        </label>
+      </div>
+      <div class="stage-scroll"><div class="card-holder" id="holder"></div></div>
+    </section>
+
+    <aside class="panel yaml-panel">
+      <div class="yaml-head">
+        <strong>perso.yml</strong>
+        <span id="yaml-state"></span>
+      </div>
+      <textarea id="yaml" spellcheck="false"></textarea>
+    </aside>
+  </main>
+
+  <input type="file" id="file-any" accept="image/*" hidden>
+
+  <script src="vendor/js-yaml.min.js"></script>
+  <script src="vendor/html-to-image.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/game-icons.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/storage.js?v=2"></script>
+  <script src="js/editor.js?v=2"></script>
+</body>
+</html>

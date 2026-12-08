@@ -178,6 +178,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def end_headers(self):
+        """Fichiers du site : le navigateur vérifie toujours s'ils ont changé (sinon il mélange anciens scripts et nouvelles pages)."""
+        if not any(h.lower().startswith(b"cache-control") for h in getattr(self, "_headers_buffer", [])):
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def fail(self, code, msg):
         body = msg.encode("utf-8")
         self.send_response(code)
@@ -227,6 +233,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    request_queue_size = 64  # une page demande beaucoup d'images d'un coup
 
 
 if __name__ == "__main__":

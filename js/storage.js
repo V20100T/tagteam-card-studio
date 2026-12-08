@@ -214,6 +214,16 @@ TT.store = (() => {
       throw new Error('Deck en lecture seule : copie-le dans « Mes decks » pour le modifier.');
     },
 
+    // Notes facultatives (notes.md) d'un deck, ou d'un perso si pid est donné. Renvoie le texte, ou '' s'il n'y en a pas.
+    async notes(id, pid = '') {
+      const path = `${id}/${pid ? pid + '/' : ''}notes.md`;
+      try {
+        if (navDeckIds.includes(id)) return (await nav.text(path)) || '';
+        const r = await fetch(`decks/${path}`, { cache: 'no-store' });
+        return r.ok ? await r.text() : '';
+      } catch { return ''; }
+    },
+
     // Écrit un fichier texte (perso.yml / actions.yml) + les images modifiées.
     async save(id, yamlText, assets, filename = 'perso.yml') {
       await this.writePersoFile(id, filename, yamlText);
@@ -260,10 +270,12 @@ TT.store = (() => {
         await nav.put(`${to}/${p.id}/perso.yml`, p.perso || '');
         if (p.actions) await nav.put(`${to}/${p.id}/actions.yml`, p.actions);
         for (const f of p.files || []) {
-          if (!IMG.test(f)) continue;
+          if (!IMG.test(f) && f !== 'notes.md') continue;
           try { const r = await fetch(`decks/${id}/${p.id}/${f}`); if (r.ok) await nav.put(`${to}/${p.id}/${f}`, await r.blob()); } catch { /* image absente */ }
         }
       }
+      const notes = await this.notes(id);
+      if (notes) await nav.put(`${to}/notes.md`, notes);
       await nav.put(`${to}/deck.yml`, yml);   // en dernier : le deck n'apparaît qu'une fois complet
       await this.refreshNav();
       return to;

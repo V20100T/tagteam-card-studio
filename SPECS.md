@@ -378,7 +378,7 @@ theme: sable        # thème couleur proposé aux nouveaux persos du deck
 ```
 
 - **Éditeurs** : liste des decks et liste des persos dans la barre du haut. On connecte le dossier `decks/` (et non plus `persos/`). Sans dossier connecté, la lecture passe par le serveur.
-- **URL** : `index.html?deck=<deck>&perso=<id>`, `actions.html?deck=<deck>&perso=<id>&carte=<n>`, `index.html?deck=<deck>&nouveau=1`.
+- **URL** : `perso.html?deck=<deck>&perso=<id>`, `actions.html?deck=<deck>&perso=<id>&carte=<n>`, `perso.html?deck=<deck>&nouveau=1` (les anciens liens `index.html?…` sont redirigés).
 - **Visionneuse `deck.html`** (lecture seule, données via `GET /api/decks` de `serve.py`) :
   - un onglet par deck, avec la grille des cartes perso et une tuile « ＋ Nouveau perso » ;
   - clic sur un perso → sa carte et toutes ses cartes action, avec la répartition des types ;
@@ -427,3 +427,11 @@ theme: sable        # thème couleur proposé aux nouveaux persos du deck
 - **Coop** : décision du 06/12 : beaucoup moins d'insistance, pas de quota de cartes coop, RELAIS abandonné.
 - **Retouches (06/12)** : le bonus de duo est une ligne discrète **sous le texte** (plus de bandeau sur l'illustration). L'`objet` de la carte perso ajoute ses jetons à la planche (nombre = `valeur` si c'est un nombre, sinon 1 ; icône blanche sur la couleur de l'objet). Jetons simples : 2 par ligne.
 - **Némésis** : `duo: {…, nemesis: true}` affiche « Némésis X : » ; le bonus vaut si l'Adversaire actif est ce perso (face-à-face).
+
+## Site, menu et notes (08/12/2026)
+- **Accueil** `index.html` : decks disponibles, explication, demandes à copier pour une IA, liens d'aide, remerciements. L'éditeur de carte perso est passé dans `perso.html`.
+- **Menu commun** (`js/nav.js`, `css/site.css`) : mêmes entrées au même endroit sur toutes les pages, rien à déplier, y compris sur mobile. Decks, Carte perso et Cartes action gardent le deck et le perso en cours.
+- **Retour** (`#lnk-back`) : premier bouton à gauche sous le menu. Éditeur → fiche du perso → deck → accueil.
+- **Mobile et tablette** (≤ 1000 px) : éditeurs empilés, aperçu en haut.
+- **Éditeur perso** : confirmation avant de quitter avec des modifications non enregistrées.
+- **Notes** : `notes.md` facultatif par deck et par perso, affiché sous les cartes dans `deck.html`. Copié avec le deck, inclus dans le ZIP de sauvegarde. Pas d'édition dans l'outil. ⧉ Copier un perso ne copie pas ses notes.
